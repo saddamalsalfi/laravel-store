@@ -1,0 +1,20 @@
+<?php
+
+namespace App\SocialShare\Providers;
+
+use Illuminate\Support\ServiceProvider;
+
+class SocialShareServiceProvider extends ServiceProvider
+{
+    /**
+     * Bootstrap services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        $this->loadViewsFrom(resource_path('views/socialshare'), 'social_share');
+
+        $this->app->register(EventServiceProvider::class);
+    }
+}

@@ -3,6 +3,7 @@
 namespace App\Shop\Http\Controllers;
 
 use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use App\Sitemap\Jobs\ProcessSitemap;
 use App\Sitemap\Repositories\SitemapRepository;
@@ -45,6 +46,14 @@ class SitemapController extends Controller
             $indexPath = $this->resolveIndexPath($sitemap);
         }
 
+        if ($this->needsLegacyIndexRewrite($indexPath)) {
+            ProcessSitemap::dispatchSync($sitemap);
+
+            $sitemap->refresh();
+
+            $indexPath = $this->resolveIndexPath($sitemap);
+        }
+
         if (! Storage::disk('public')->exists($indexPath)) {
             abort(404);
         }
@@ -52,6 +61,49 @@ class SitemapController extends Controller
         return response(Storage::disk('public')->get($indexPath), 200, [
             'Content-Type' => 'application/xml; charset=UTF-8',
         ]);
+    }
+
+    /**
+     * Serve an individual sitemap xml file via app route to avoid direct /storage restrictions.
+     */
+    public function file(string $path): Response
+    {
+        if (! core()->getConfigData('general.sitemap.settings.enabled')) {
+            abort(404);
+        }
+
+        $path = ltrim($path, '/');
+
+        if (
+            $path === ''
+            || Str::contains($path, '..')
+            || ! Str::endsWith($path, '.xml')
+            || ! preg_match('/(^|\/)sitemap[a-z0-9\-_]*\.xml$/i', $path)
+        ) {
+            abort(404);
+        }
+
+        if (! Storage::disk('public')->exists($path)) {
+            abort(404);
+        }
+
+        return response(Storage::disk('public')->get($path), 200, [
+            'Content-Type' => 'application/xml; charset=UTF-8',
+        ]);
+    }
+
+    /**
+     * Check if generated sitemap index still uses legacy /storage links.
+     */
+    protected function needsLegacyIndexRewrite(string $indexPath): bool
+    {
+        if (! Storage::disk('public')->exists($indexPath)) {
+            return false;
+        }
+
+        $indexXml = Storage::disk('public')->get($indexPath);
+
+        return Str::contains($indexXml, '/storage/');
     }
 
     /**

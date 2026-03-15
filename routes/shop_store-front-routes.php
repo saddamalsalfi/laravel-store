@@ -73,6 +73,11 @@ Route::get('sitemap.xml', [ShopSitemapController::class, 'index'])
     ->name('shop.sitemap.index')
     ->middleware(array_merge(['cache.response'], $lsCacheMiddlewares));
 
+Route::get('sitemap-files/{path}', [ShopSitemapController::class, 'file'])
+    ->where('path', '.*')
+    ->name('shop.sitemap.file')
+    ->middleware(array_merge(['cache.response'], $lsCacheMiddlewares));
+
 Route::post('search/upload', [SearchController::class, 'upload'])->name('shop.search.upload');
 
 /**

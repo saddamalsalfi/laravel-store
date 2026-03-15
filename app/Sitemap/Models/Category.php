@@ -14,6 +14,14 @@ class Category extends BaseCategory implements Sitemapable
      */
     public function toSitemapTag(): Url|string|array
     {
+        return $this->toLocalizedSitemapTag(app()->getLocale(), false);
+    }
+
+    /**
+     * To get the locale specific sitemap tag for the category.
+     */
+    public function toLocalizedSitemapTag(?string $localeCode = null, bool $localizedRoute = false): Url|string|array
+    {
         if (
             ! $this->slug
             || ! $this->status
@@ -22,7 +30,33 @@ class Category extends BaseCategory implements Sitemapable
             return [];
         }
 
-        return Url::create(route('shop.product_or_category.index', $this->slug))
+        $slug = $this->slug;
+
+        if ($localeCode && method_exists($this, 'translate')) {
+            $translation = $this->translate($localeCode);
+
+            if ($translation?->slug) {
+                $slug = $translation->slug;
+            }
+        }
+
+        if (! $slug) {
+            return [];
+        }
+
+        $routeName = $localizedRoute
+            ? 'localized.shop.product_or_category.index'
+            : 'shop.product_or_category.index';
+
+        $routeParameters = [
+            'fallbackPlaceholder' => $slug,
+        ];
+
+        if ($localizedRoute) {
+            $routeParameters['localeCode'] = $localeCode;
+        }
+
+        return Url::create(route($routeName, $routeParameters))
             ->setLastModificationDate(Carbon::create($this->updated_at));
     }
 

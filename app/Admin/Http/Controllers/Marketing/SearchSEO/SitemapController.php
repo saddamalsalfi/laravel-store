@@ -49,7 +49,7 @@ class SitemapController extends Controller
             'path',
         ]));
 
-        ProcessSitemap::dispatch($sitemap);
+        ProcessSitemap::dispatchSync($sitemap);
 
         Event::dispatch('marketing.search_seo.sitemap.create.after', $sitemap);
 
@@ -79,7 +79,7 @@ class SitemapController extends Controller
             'path',
         ]), $id);
 
-        ProcessSitemap::dispatch($sitemap);
+        ProcessSitemap::dispatchSync($sitemap);
 
         Event::dispatch('marketing.search_seo.sitemap.update.after', $sitemap);
 

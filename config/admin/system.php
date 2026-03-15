@@ -553,6 +553,11 @@ return [
                 'type' => 'boolean',
                 'default' => 1,
                 'channel_based' => true,
+            ], [
+                'name' => 'regenerate_action',
+                'title' => 'Sitemap',
+                'type' => 'blade',
+                'path' => 'admin::configuration.custom-views.sitemap-actions',
             ],
         ],
     ], [

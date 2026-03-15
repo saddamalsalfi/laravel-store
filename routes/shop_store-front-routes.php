@@ -8,6 +8,7 @@ use App\Shop\Http\Controllers\PageController;
 use App\Shop\Http\Controllers\ProductController;
 use App\Shop\Http\Controllers\ProductsCategoriesProxyController;
 use App\Shop\Http\Controllers\SearchController;
+use App\Shop\Http\Controllers\SitemapController as ShopSitemapController;
 use App\Shop\Http\Controllers\SubscriptionController;
 
 $allLocaleCodes = \Illuminate\Support\Facades\DB::table('locales')
@@ -61,6 +62,13 @@ Route::post('contact-us/send-mail', [HomeController::class, 'sendContactUsMail']
  */
 Route::get('search', [SearchController::class, 'index'])
     ->name('shop.search.index')
+    ->middleware('cache.response');
+
+/**
+ * Public sitemap endpoint.
+ */
+Route::get('sitemap.xml', [ShopSitemapController::class, 'index'])
+    ->name('shop.sitemap.index')
     ->middleware('cache.response');
 
 Route::post('search/upload', [SearchController::class, 'upload'])->name('shop.search.upload');

@@ -90,9 +90,13 @@ class Locale
 
         $canonicalUrl = url($canonicalPath).(! empty($query) ? '?'.http_build_query($query) : '');
 
+        $isSitemapRoute = $request->routeIs('shop.sitemap.index')
+            || $request->routeIs('localized.shop.sitemap.index');
+
         if (
             $request->isMethod('GET')
             && ! $request->is('api/*')
+            && ! $isSitemapRoute
             && $request->fullUrl() !== $canonicalUrl
             && ($queryLocaleCode || $pathLocaleCode !== ($localeCode === $defaultLocaleCode ? null : $localeCode))
         ) {

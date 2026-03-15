@@ -93,6 +93,8 @@ class ProcessSitemap implements ShouldQueue
                     continue;
                 }
 
+                $singleTag = $this->sanitizeSitemapTagPayload($singleTag);
+
                 $itemsToBeProcessed[] = $singleTag;
 
                 if (count($itemsToBeProcessed) >= $maxUrlsPerFile) {
@@ -234,8 +236,97 @@ class ProcessSitemap implements ShouldQueue
      */
     protected function buildSitemapEntryUrl(string $generatedSitemap): string
     {
-        return route('shop.sitemap.file', [
+        return $this->normalizeSitemapUrl(route('shop.sitemap.file', [
             'path' => ltrim($generatedSitemap, '/'),
-        ]);
+        ]));
+    }
+
+    /**
+     * Normalize sitemap URL payloads (Url|string|array) to avoid exposing "/public".
+     */
+    protected function sanitizeSitemapTagPayload(Url|string|array $tag): Url|string|array
+    {
+        if (is_string($tag)) {
+            return $this->normalizeSitemapUrl($tag);
+        }
+
+        if (is_array($tag)) {
+            return array_map(
+                fn ($nestedTag) => $this->sanitizeSitemapTagPayload($nestedTag),
+                $tag
+            );
+        }
+
+        $tag->setUrl($this->normalizeSitemapUrl($tag->url));
+
+        foreach ($tag->alternates as $alternate) {
+            $alternate->setUrl($this->normalizeSitemapUrl($alternate->url));
+        }
+
+        foreach ($tag->images as $image) {
+            $image->setUrl($this->normalizeSitemapUrl($image->url));
+        }
+
+        return $tag;
+    }
+
+    /**
+     * Normalize URLs so any leading "/public" path segment is removed.
+     */
+    protected function normalizeSitemapUrl(string $url): string
+    {
+        if ($url === '') {
+            return $url;
+        }
+
+        if ($url === '/public') {
+            return '/';
+        }
+
+        if (str_starts_with($url, '/public/')) {
+            return '/'.ltrim(substr($url, strlen('/public/')), '/');
+        }
+
+        if ($url === 'public') {
+            return '/';
+        }
+
+        if (str_starts_with($url, 'public/')) {
+            return '/'.ltrim(substr($url, strlen('public/')), '/');
+        }
+
+        $parts = parse_url($url);
+
+        if ($parts === false || ! isset($parts['host'])) {
+            return $url;
+        }
+
+        $path = $parts['path'] ?? '/';
+
+        if ($path === '/public') {
+            $parts['path'] = '/';
+        } elseif (str_starts_with($path, '/public/')) {
+            $parts['path'] = '/'.ltrim(substr($path, strlen('/public/')), '/');
+        } else {
+            return $url;
+        }
+
+        $authority = $parts['host'];
+
+        if (isset($parts['user'])) {
+            $authority = $parts['user']
+                .(isset($parts['pass']) ? ':'.$parts['pass'] : '')
+                .'@'
+                .$authority;
+        }
+
+        if (isset($parts['port'])) {
+            $authority .= ':'.$parts['port'];
+        }
+
+        return ($parts['scheme'] ?? 'https').'://'.$authority
+            .($parts['path'] ?? '/')
+            .(isset($parts['query']) ? '?'.$parts['query'] : '')
+            .(isset($parts['fragment']) ? '#'.$parts['fragment'] : '');
     }
 }

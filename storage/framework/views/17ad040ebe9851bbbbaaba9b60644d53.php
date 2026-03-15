@@ -1,6 +1,6 @@
 <v-tinymce <?php echo e($attributes); ?>></v-tinymce>
 
-<?php if (! $__env->hasRenderedOnce('e92e575d-1ba8-4699-9664-21b12626205a')): $__env->markAsRenderedOnce('e92e575d-1ba8-4699-9664-21b12626205a');
+<?php if (! $__env->hasRenderedOnce('7bd841b7-1dce-4f33-8199-15a6b48331d4')): $__env->markAsRenderedOnce('7bd841b7-1dce-4f33-8199-15a6b48331d4');
 $__env->startPush('scripts'); ?>
     <!--
         TODO (@devansh-webkul): Only this portion is pending; it just needs to be integrated using the Vite bundler. Currently,

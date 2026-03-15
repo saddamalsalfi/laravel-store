@@ -87,7 +87,7 @@
         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
     </div>
 
-    <?php if (! $__env->hasRenderedOnce('c423e09a-8d8e-426d-8168-6ac66191459b')): $__env->markAsRenderedOnce('c423e09a-8d8e-426d-8168-6ac66191459b');
+    <?php if (! $__env->hasRenderedOnce('54ffaf1d-cd5f-42cb-8bde-8ea4464d541d')): $__env->markAsRenderedOnce('54ffaf1d-cd5f-42cb-8bde-8ea4464d541d');
 $__env->startPush('scripts'); ?>
         <script type="text/x-template" id="v-configuration-search-template">
             <div class="relative flex w-[525px] max-w-[525px] items-center max-lg:w-[400px] ltr:ml-2.5 rtl:mr-2.5">
@@ -226,4 +226,4 @@ $__env->startPush('scripts'); ?>
 <?php $component = $__componentOriginal8001c520f4b7dcb40a16cd3b411856d1; ?>
 <?php unset($__componentOriginal8001c520f4b7dcb40a16cd3b411856d1); ?>
 <?php endif; ?>
-<?php /**PATH G:\SwiftEx\swiftshop\alashabshop\resources\views/admin/configuration/index.blade.php ENDPATH**/ ?>
+<?php /**PATH G:\SwiftEx\swiftshop\alashabshop\resources\views\admin\configuration\index.blade.php ENDPATH**/ ?>

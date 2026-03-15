@@ -31,80 +31,57 @@
                 </div>
 
                 <div class="mb-4 mt-4 flex flex-wrap items-center gap-2">
-                    <button
-                        type="button"
-                        v-for="locale in locales"
-                        class="rounded-md border px-3 py-1.5 text-xs font-semibold"
-                        :class="activeLocale === locale.code
-                            ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-900/20 dark:text-blue-300'
-                            : 'border-gray-300 text-gray-600 dark:border-gray-700 dark:text-gray-300'"
-                        @click="activeLocale = locale.code"
-                    >
-                        @{{ locale.name }} (@{{ locale.code }})
-                    </button>
+                    <p class="text-xs font-medium text-gray-500 dark:text-gray-300">
+                        يتم إضافة صورة واحدة مشتركة، مع عنوان ورابط لكل لغة في نفس النموذج.
+                    </p>
                 </div>
 
                 <template v-for="(deletedSlider, index) in deletedSliders">
                     <input
                         type="hidden"
-                        :name="activeLocale + '[deleted_sliders]['+ index +'][image]'"
+                        :name="defaultLocale + '[deleted_sliders]['+ index +'][image]'"
                         :value="deletedSlider.image"
                     />
                 </template>
 
                 <div
                     class="grid pt-4"
-                    v-if="activeSliders.images.length"
-                    v-for="(image, index) in activeSliders.images"
+                    v-if="sliders.length"
+                    v-for="(slider, index) in sliders"
                 >
                     <!-- Hidden Input -->
                     <input
                         type="file"
                         class="hidden"
-                        :name="activeLocale + '[options]['+ index +'][image]'"
+                        :name="defaultLocale + '[options]['+ index +'][image]'"
                         :ref="'imageInput_' + index"
-                    />
-
-                    <input
-                        type="hidden"
-                        :name="activeLocale + '[options]['+ index +'][title]'"
-                        :value="image.title"
-                    />
-
-                    <input
-                        type="hidden"
-                        :name="activeLocale + '[options]['+ index +'][link]'"
-                        :value="image.link"
-                    />
-
-                    <input
-                        type="hidden"
-                        :name="activeLocale + '[options]['+ index +'][image]'"
-                        :value="image.image"
                     />
                 
                     <!-- Details -->
                     <div 
                         class="flex cursor-pointer justify-between gap-2.5 py-5"
                         :class="{
-                            'border-b border-slate-300 dark:border-gray-800': index < activeSliders.images.length - 1
+                            'border-b border-slate-300 dark:border-gray-800': index < sliders.length - 1
                         }"
                     >
                         <div class="flex gap-2.5">
                             <div class="grid place-content-start gap-1.5">
-                                <p class="text-gray-600 dark:text-gray-300">
-                                    @lang('admin::app.settings.themes.edit.image-title'): 
+                                <p
+                                    class="text-gray-600 dark:text-gray-300"
+                                    v-for="locale in locales"
+                                >
+                                    <span class="font-semibold">@{{ locale.name }} (@{{ locale.code }})</span>
+
+                                    — @lang('admin::app.settings.themes.edit.image-title'):
 
                                     <span class="text-gray-600 transition-all dark:text-gray-300">
-                                        @{{ image.title }}
+                                        @{{ slider.titles?.[locale.code] || '—' }}
                                     </span>
-                                </p>
 
-                                <p class="text-gray-600 dark:text-gray-300">
-                                    @lang('admin::app.settings.themes.edit.link'): 
+                                    — @lang('admin::app.settings.themes.edit.link'):
 
                                     <span class="text-gray-600 transition-all dark:text-gray-300">
-                                        @{{ image.link }}
+                                        @{{ slider.links?.[locale.code] || '—' }}
                                     </span>
                                 </p>
 
@@ -113,13 +90,13 @@
 
                                     <span class="text-gray-600 transition-all dark:text-gray-300">
                                         <a
-                                            :href="'{{ config('app.url') }}/' + image.image"
+                                            :href="getSliderUrl(slider)"
                                             :ref="'image_' + index"
                                             target="_blank"
                                             class="text-blue-600 transition-all hover:underline ltr:ml-2 rtl:mr-2"
                                         >
                                             <span :ref="'imageName_' + index">
-                                                @{{ image.image }}
+                                                @{{ slider.image }}
                                             </span>
                                         </a>
                                     </span>
@@ -131,7 +108,7 @@
                         <div class="grid place-content-start gap-1 text-right">
                             <p 
                                 class="cursor-pointer text-red-600 transition-all hover:underline"
-                                @click="remove(image)"
+                                @click="remove(index)"
                             > 
                                 @lang('admin::app.settings.themes.edit.delete')
                             </p>
@@ -162,10 +139,16 @@
                 </div>
 
                 <template v-for="locale in locales">
-                    <template v-for="(image, index) in slidersByLocale[locale.code].images">
-                        <input type="hidden" :name="locale.code + '[options][' + index + '][title]'" :value="image.title">
-                        <input type="hidden" :name="locale.code + '[options][' + index + '][link]'" :value="image.link">
-                        <input type="hidden" :name="locale.code + '[options][' + index + '][image]'" :value="image.image">
+                    <template v-for="(slider, index) in sliders">
+                        <input type="hidden" :name="locale.code + '[options][' + index + '][title]'" :value="slider.titles?.[locale.code] || ''">
+                        <input type="hidden" :name="locale.code + '[options][' + index + '][link]'" :value="slider.links?.[locale.code] || ''">
+
+                        <input
+                            v-if="! slider.file"
+                            type="hidden"
+                            :name="locale.code + '[options][' + index + '][image]'"
+                            :value="slider.image"
+                        >
                     </template>
                 </template>
             </div>
@@ -189,33 +172,40 @@
 
                         <!-- Modal Content -->
                         <x-slot:content>
-                            <x-admin::form.control-group>
-                                <x-admin::form.control-group.label class="required">
-                                    @lang('admin::app.settings.themes.edit.image-title')
-                                </x-admin::form.control-group.label>
+                            <div
+                                v-for="locale in locales"
+                                class="rounded-lg border border-gray-200 p-3 dark:border-gray-800"
+                            >
+                                <p class="mb-3 text-sm font-semibold text-gray-700 dark:text-gray-200">
+                                    @{{ locale.name }} (@{{ locale.code }})
+                                </p>
 
-                                <x-admin::form.control-group.control
-                                    type="text"
-                                    name="title"
-                                    rules="required"
-                                    :placeholder="trans('admin::app.settings.themes.edit.image-title')"
-                                    :label="trans('admin::app.settings.themes.edit.image-title')"
-                                />
+                                <x-admin::form.control-group>
+                                    <x-admin::form.control-group.label class="required">
+                                        @lang('admin::app.settings.themes.edit.image-title')
+                                    </x-admin::form.control-group.label>
 
-                                <x-admin::form.control-group.error control-name="title" />
-                            </x-admin::form.control-group>
+                                    <x-admin::form.control-group.control
+                                        type="text"
+                                        ::name="`title_${locale.code}`"
+                                        rules="required"
+                                        :placeholder="trans('admin::app.settings.themes.edit.image-title')"
+                                        :label="trans('admin::app.settings.themes.edit.image-title')"
+                                    />
+                                </x-admin::form.control-group>
 
-                            <x-admin::form.control-group>
-                                <x-admin::form.control-group.label>
-                                    @lang('admin::app.settings.themes.edit.link')
-                                </x-admin::form.control-group.label>
+                                <x-admin::form.control-group class="!mb-0">
+                                    <x-admin::form.control-group.label>
+                                        @lang('admin::app.settings.themes.edit.link')
+                                    </x-admin::form.control-group.label>
 
-                                <x-admin::form.control-group.control
-                                    type="text"
-                                    name="link"
-                                    :placeholder="trans('admin::app.settings.themes.edit.link')"
-                                />
-                            </x-admin::form.control-group>
+                                    <x-admin::form.control-group.control
+                                        type="text"
+                                        ::name="`link_${locale.code}`"
+                                        :placeholder="trans('admin::app.settings.themes.edit.link')"
+                                    />
+                                </x-admin::form.control-group>
+                            </div>
 
                             <x-admin::form.control-group>
                                 <x-admin::form.control-group.label class="required">
@@ -296,22 +286,20 @@
 
                     slidersByLocale,
 
+                    defaultLocale: '{{ $currentChannel->default_locale?->code ?? $currentLocale->code }}',
+
                     activeLocale,
+
+                    sliders: [],
 
                     deletedSliders: [],
                 };
             },
-
-            computed: {
-                activeSliders() {
-                    this.ensureLocale(this.activeLocale);
-
-                    return this.slidersByLocale[this.activeLocale];
-                },
-            },
             
             created() {
                 this.locales.forEach((locale) => this.ensureLocale(locale.code));
+
+                this.sliders = this.normalizeSliders(this.slidersByLocale, this.locales);
             },
 
             methods: {
@@ -327,6 +315,46 @@
                     }
                 },
 
+                normalizeSliders(slidersByLocale, locales) {
+                    const sliderMap = new Map();
+
+                    locales.forEach((locale) => {
+                        const images = slidersByLocale?.[locale.code]?.images || [];
+
+                        images.forEach((imageItem, index) => {
+                            const key = imageItem?.image || `__${locale.code}_${index}`;
+
+                            if (! sliderMap.has(key)) {
+                                sliderMap.set(key, {
+                                    image: imageItem?.image || '',
+                                    titles: {},
+                                    links: {},
+                                    file: null,
+                                });
+                            }
+
+                            const slider = sliderMap.get(key);
+
+                            slider.titles[locale.code] = imageItem?.title || '';
+                            slider.links[locale.code] = imageItem?.link || '';
+                        });
+                    });
+
+                    return Array.from(sliderMap.values());
+                },
+
+                getSliderUrl(slider) {
+                    if (! slider?.image) {
+                        return '#';
+                    }
+
+                    if (slider.image.startsWith('blob:') || slider.image.startsWith('http')) {
+                        return slider.image;
+                    }
+
+                    return `{{ config('app.url') }}/${slider.image}`;
+                },
+
                 saveSliderImage(params, { resetForm ,setErrors }) {
                     let formData = new FormData(this.$refs.createSliderForm);
 
@@ -337,14 +365,22 @@
                             throw new Error("{{ trans('admin::app.settings.themes.edit.slider-required') }}");
                         }
 
-                        this.activeSliders.images.push({
-                            title: formData.get("title"),
-                            link: formData.get("link"),
-                            slider_image: sliderImage,
+                        const slider = {
+                            image: '',
+                            titles: {},
+                            links: {},
+                            file: sliderImage,
+                        };
+
+                        this.locales.forEach((locale) => {
+                            slider.titles[locale.code] = formData.get(`title_${locale.code}`) || '';
+                            slider.links[locale.code] = formData.get(`link_${locale.code}`) || '';
                         });
 
+                        this.sliders.push(slider);
+
                         if (sliderImage instanceof File) {
-                            this.setFile(sliderImage, this.activeSliders.images.length - 1);
+                            this.setFile(sliderImage, this.sliders.length - 1);
                         }
 
                         resetForm();
@@ -361,7 +397,9 @@
                     dataTransfer.items.add(file);
 
                     setTimeout(() => {
-                        this.$refs['image_' + index][0].href =  URL.createObjectURL(file);
+                        const objectUrl = URL.createObjectURL(file);
+
+                        this.sliders[index].image = objectUrl;
 
                         this.$refs['imageName_' + index][0].innerHTML = file.name;
 
@@ -369,18 +407,20 @@
                     }, 0);
                 },
 
-                remove(image) {
+                remove(index) {
                     this.$emitter.emit('open-confirm-modal', {
                         agree: () => {
-                            this.deletedSliders.push(image);
-                    
-                            this.activeSliders.images = this.activeSliders.images.filter(item => {
-                                return (
-                                    item.title !== image.title || 
-                                    item.link !== image.link || 
-                                    item.image !== image.image
-                                );
-                            });
+                            const slider = this.sliders[index];
+
+                            if (
+                                slider?.image
+                                && typeof slider.image === 'string'
+                                && slider.image.startsWith('storage/')
+                            ) {
+                                this.deletedSliders.push({ image: slider.image });
+                            }
+
+                            this.sliders.splice(index, 1);
                         }
                     });
                 },

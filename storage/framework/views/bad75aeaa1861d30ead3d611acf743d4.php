@@ -1,0 +1,2 @@
+<?php echo $__env->make('admin::catalog.products.edit.customizable-options', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php /**PATH G:\SwiftEx\swiftshop\alashabshop\resources\views\admin\catalog\products\edit\types\simple.blade.php ENDPATH**/ ?>

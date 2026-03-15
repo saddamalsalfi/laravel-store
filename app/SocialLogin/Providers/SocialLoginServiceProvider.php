@@ -19,7 +19,13 @@ class SocialLoginServiceProvider extends ServiceProvider
 
         // Migrations moved to database/migrations
 
-        $this->loadViewsFrom(resource_path('views/social_login'), 'social_login');
+        $viewPath = resource_path('views/sociallogin');
+
+        if (! is_dir($viewPath)) {
+            $viewPath = resource_path('views/social_login');
+        }
+
+        $this->loadViewsFrom($viewPath, 'social_login');
 
         $this->app->register(EventServiceProvider::class);
     }

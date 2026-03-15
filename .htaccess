@@ -1,20 +1,8 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
-
-    # Canonical URL: never expose /public in browser URL
-    RewriteRule ^public/?(.*)$ /$1 [R=301,L]
-
-    # Prevent rewrite loop when request is already under /public
-    RewriteCond %{REQUEST_URI} !^/public/
-
-    # Keep real files/directories at project root untouched
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-
-    # Forward all other requests to Laravel public directory
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 
 <IfModule LiteSpeed>
-    CacheLookup on
+CacheLookup on
 </IfModule>

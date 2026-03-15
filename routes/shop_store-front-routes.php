@@ -27,12 +27,14 @@ $nonLocaleSlugPattern = $localeAlternation
     ? '^(?!(?:'.$localeAlternation.')$).+'
     : '.+';
 
+$lsCacheMiddlewares = ['lscache:max-age=600;public', 'lstags:public:shop'];
+
 /**
  * CMS pages.
  */
 Route::get('page/{slug}', [PageController::class, 'view'])
     ->name('shop.cms.page')
-    ->middleware('cache.response');
+    ->middleware(array_merge(['cache.response'], $lsCacheMiddlewares));
 
 /**
  * Image Cache route (Dynamically resizes images).
@@ -47,11 +49,11 @@ Route::get('cache/{template}/{path}', [\App\Http\Controllers\ImageCacheControlle
  */
 Route::get('/', [HomeController::class, 'index'])
     ->name('shop.home.index')
-    ->middleware('cache.response');
+    ->middleware(array_merge(['cache.response'], $lsCacheMiddlewares));
 
 Route::get('contact-us', [HomeController::class, 'contactUs'])
     ->name('shop.home.contact_us')
-    ->middleware('cache.response');
+    ->middleware(array_merge(['cache.response'], $lsCacheMiddlewares));
 
 Route::post('contact-us/send-mail', [HomeController::class, 'sendContactUsMail'])
     ->name('shop.home.contact_us.send_mail')
@@ -62,14 +64,14 @@ Route::post('contact-us/send-mail', [HomeController::class, 'sendContactUsMail']
  */
 Route::get('search', [SearchController::class, 'index'])
     ->name('shop.search.index')
-    ->middleware('cache.response');
+    ->middleware(array_merge(['cache.response'], $lsCacheMiddlewares));
 
 /**
  * Public sitemap endpoint.
  */
 Route::get('sitemap.xml', [ShopSitemapController::class, 'index'])
     ->name('shop.sitemap.index')
-    ->middleware('cache.response');
+    ->middleware(array_merge(['cache.response'], $lsCacheMiddlewares));
 
 Route::post('search/upload', [SearchController::class, 'upload'])->name('shop.search.upload');
 
@@ -87,7 +89,7 @@ Route::controller(SubscriptionController::class)->group(function () {
  */
 Route::get('compare', [CompareController::class, 'index'])
     ->name('shop.compare.index')
-    ->middleware('cache.response');
+    ->middleware(array_merge(['cache.response'], $lsCacheMiddlewares));
 
 /**
  * Downloadable products
@@ -113,4 +115,4 @@ Route::get('booking-slots/{id}', [BookingProductController::class, 'index'])
 Route::get('{fallbackPlaceholder}', [ProductsCategoriesProxyController::class, 'index'])
     ->where('fallbackPlaceholder', $nonLocaleSlugPattern)
     ->name('shop.product_or_category.index')
-    ->middleware('cache.response');
+    ->middleware(array_merge(['cache.response'], $lsCacheMiddlewares));

@@ -1,6 +1,6 @@
 <v-flash-group ref='flashes'></v-flash-group>
 
-<?php if (! $__env->hasRenderedOnce('f4b8ecc6-3418-4ddf-b240-c7fb133ed809')): $__env->markAsRenderedOnce('f4b8ecc6-3418-4ddf-b240-c7fb133ed809');
+<?php if (! $__env->hasRenderedOnce('da78d4bb-082e-4736-83b9-677e85824219')): $__env->markAsRenderedOnce('da78d4bb-082e-4736-83b9-677e85824219');
 $__env->startPush('scripts'); ?>
     <script
         type="text/x-template"

@@ -22,7 +22,7 @@
 </v-image-carousel>
 
 <!-- Image Carousel Vue Component -->
-<?php if (! $__env->hasRenderedOnce('d1bda37f-afc1-4804-8327-eb433d91d3c6')): $__env->markAsRenderedOnce('d1bda37f-afc1-4804-8327-eb433d91d3c6');
+<?php if (! $__env->hasRenderedOnce('6e567d21-7153-476f-9d8e-1058f500f24c')): $__env->markAsRenderedOnce('6e567d21-7153-476f-9d8e-1058f500f24c');
 $__env->startPush('scripts'); ?>
     <script
         type="text/x-template"

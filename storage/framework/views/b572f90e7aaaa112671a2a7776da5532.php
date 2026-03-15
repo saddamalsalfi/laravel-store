@@ -1,6 +1,6 @@
 <v-modal-confirm ref="confirmModal"></v-modal-confirm>
 
-<?php if (! $__env->hasRenderedOnce('96f18130-1edc-40d5-bd26-e82dde188a01')): $__env->markAsRenderedOnce('96f18130-1edc-40d5-bd26-e82dde188a01');
+<?php if (! $__env->hasRenderedOnce('5a12b5e9-e3a8-4de4-b5a1-fc3501d9720c')): $__env->markAsRenderedOnce('5a12b5e9-e3a8-4de4-b5a1-fc3501d9720c');
 $__env->startPush('scripts'); ?>
     <script
         type="text/x-template"

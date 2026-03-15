@@ -41,7 +41,7 @@
     <v-sidebar-collapse></v-sidebar-collapse>
 </div>
 
-<?php if (! $__env->hasRenderedOnce('22b8ea6e-d087-4811-9fe6-1bc9cfd90428')): $__env->markAsRenderedOnce('22b8ea6e-d087-4811-9fe6-1bc9cfd90428');
+<?php if (! $__env->hasRenderedOnce('75a14489-6eb4-41ee-ad5f-25bd38afbf85')): $__env->markAsRenderedOnce('75a14489-6eb4-41ee-ad5f-25bd38afbf85');
 $__env->startPush('scripts'); ?>
     <script
         type="text/x-template"

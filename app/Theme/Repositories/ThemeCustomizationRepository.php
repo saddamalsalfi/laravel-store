@@ -34,6 +34,8 @@ class ThemeCustomizationRepository extends Repository
 
         $data = $this->expandLocaleData($data, $locale);
 
+        $uploadPayload = $data;
+
         if ($data['type'] == 'static_content') {
             $config = [
                 'HTML.Allowed' => null,
@@ -63,7 +65,7 @@ class ThemeCustomizationRepository extends Repository
         $theme = parent::update($data, $id);
 
         if (in_array($data['type'], ['image_carousel'])) {
-            $this->uploadImage($data, $theme);
+            $this->uploadImage($uploadPayload, $theme);
         }
 
         return $theme;

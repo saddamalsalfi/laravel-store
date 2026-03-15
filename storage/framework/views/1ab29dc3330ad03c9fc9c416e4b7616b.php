@@ -2,7 +2,7 @@
     <div <?php echo e($attributes->merge(['class' => 'shimmer bg-neutral-100'])); ?>></div>
 </v-shimmer-image>
 
-<?php if (! $__env->hasRenderedOnce('f0ad22d8-6626-4a9c-9480-0b22e8c2e3d3')): $__env->markAsRenderedOnce('f0ad22d8-6626-4a9c-9480-0b22e8c2e3d3');
+<?php if (! $__env->hasRenderedOnce('de9f1b57-1211-48a2-a2c3-afc2be0a79a1')): $__env->markAsRenderedOnce('de9f1b57-1211-48a2-a2c3-afc2be0a79a1');
 $__env->startPush('scripts'); ?>
     <script
         type="text/x-template"

@@ -65,7 +65,7 @@
     <?php echo view_render_event('alashab.admin.settings.themes.list.after'); ?>
 
 
-    <?php if (! $__env->hasRenderedOnce('29d54047-77b5-4751-aa7e-f66f5b8c472f')): $__env->markAsRenderedOnce('29d54047-77b5-4751-aa7e-f66f5b8c472f');
+    <?php if (! $__env->hasRenderedOnce('6e3ad270-9ccc-4c2c-b4cc-ad12caa5381a')): $__env->markAsRenderedOnce('6e3ad270-9ccc-4c2c-b4cc-ad12caa5381a');
 $__env->startPush('scripts'); ?>
         <script
             type="text/x-template"

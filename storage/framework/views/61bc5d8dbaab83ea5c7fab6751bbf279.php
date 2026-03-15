@@ -6,7 +6,7 @@
 
 </v-datagrid-mass-action>
 
-<?php if (! $__env->hasRenderedOnce('04deae09-32c6-4c43-b137-f9b0c76fafe0')): $__env->markAsRenderedOnce('04deae09-32c6-4c43-b137-f9b0c76fafe0');
+<?php if (! $__env->hasRenderedOnce('bc656489-8390-4b83-a55b-5f547f0e39bb')): $__env->markAsRenderedOnce('bc656489-8390-4b83-a55b-5f547f0e39bb');
 $__env->startPush('scripts'); ?>
     <script
         type="text/x-template"

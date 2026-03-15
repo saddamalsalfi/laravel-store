@@ -9,7 +9,7 @@
 
 </v-datagrid-pagination>
 
-<?php if (! $__env->hasRenderedOnce('d6789e2d-0fe7-4f84-949b-2418f39250e3')): $__env->markAsRenderedOnce('d6789e2d-0fe7-4f84-949b-2418f39250e3');
+<?php if (! $__env->hasRenderedOnce('79164ac7-0a1e-48cc-9c12-b15726d4ae84')): $__env->markAsRenderedOnce('79164ac7-0a1e-48cc-9c12-b15726d4ae84');
 $__env->startPush('scripts'); ?>
     <script
         type="text/x-template"

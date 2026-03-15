@@ -1,6 +1,6 @@
 <v-button <?php echo e($attributes); ?>></v-button>
 
-<?php if (! $__env->hasRenderedOnce('d8bfdae3-8cba-4524-9864-d4ea54e0c48c')): $__env->markAsRenderedOnce('d8bfdae3-8cba-4524-9864-d4ea54e0c48c');
+<?php if (! $__env->hasRenderedOnce('a3478e98-9643-459b-a00a-50ef40ecbb95')): $__env->markAsRenderedOnce('a3478e98-9643-459b-a00a-50ef40ecbb95');
 $__env->startPush('scripts'); ?>
     <script
         type="text/x-template"

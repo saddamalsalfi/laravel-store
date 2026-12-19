@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 176" role="img" aria-labelledby="title desc">
+  <title id="title">Laravel Store icon</title>
+  <desc id="desc">An original coral shopping bag with code brackets, representing open-source e-commerce.</desc>
+  <defs>
+    <mask id="code-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="176" height="176">
+      <rect x="0" y="0" width="176" height="176" fill="white"/>
+      <g fill="none" stroke="black" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M66 88 50 103 66 118M110 88 126 103 110 118"/>
+        <path d="M96 83 80 123"/>
+      </g>
+    </mask>
+  </defs>
+  <g fill="#F04B3A">
+    <path d="M54 58V46a34 34 0 0 1 68 0v12h-10V46a24 24 0 0 0-48 0v12Z"/>
+    <path mask="url(#code-cutout)" d="M35 52h106a12 12 0 0 1 11.9 13.3l-9.3 80.4A17 17 0 0 1 126.7 161H49.3a17 17 0 0 1-16.9-15.3l-9.3-80.4A12 12 0 0 1 35 52Z"/>
+  </g>
+</svg>

@@ -2,10 +2,20 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "laravel-store/laravel-store",
     "type": "project",
-    "description": "Laravel Store, an open-source e-commerce application built on Laravel.",
+    "description": "Open-source, bilingual (EN/AR RTL) e-commerce platform built on Laravel 13, PHP 8.4, Vite, and Tailwind CSS.",
     "keywords": [
         "laravel",
-        "framework"
+        "laravel-13",
+        "ecommerce",
+        "e-commerce",
+        "online-store",
+        "storefront",
+        "php",
+        "tailwind-css",
+        "vite",
+        "rtl",
+        "arabic",
+        "multilingual"
     ],
     "license": "MIT",
     "require": {

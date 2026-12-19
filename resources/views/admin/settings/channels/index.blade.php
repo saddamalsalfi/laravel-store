@@ -22,10 +22,10 @@
         </div>
     </div>
 
-    {!! view_render_event('alashab.settings.channels.list.before') !!}
+    {!! view_render_event('laravel-store.settings.channels.list.before') !!}
     
     <x-admin::datagrid :src="route('admin.settings.channels.index')" />
 
-    {!! view_render_event('alashab.settings.channels.list.after') !!}
+    {!! view_render_event('laravel-store.settings.channels.list.after') !!}
 
 </x-admin::layouts>

@@ -19,10 +19,10 @@
         </div>
     </div>
 
-    {!! view_render_event('alashab.admin.marketing.communications.templates.list.before') !!}
+    {!! view_render_event('laravel-store.admin.marketing.communications.templates.list.before') !!}
 
     <x-admin::datagrid :src="route('admin.marketing.communications.email_templates.index')" />
 
-    {!! view_render_event('alashab.admin.marketing.communications.templates.list.after') !!}
+    {!! view_render_event('laravel-store.admin.marketing.communications.templates.list.after') !!}
 
 </x-admin::layouts>

@@ -15,7 +15,7 @@
         @lang('shop::app.checkout.onepage.index.checkout')
     </x-slot>
 
-    {!! view_render_event('alashab.shop.checkout.onepage.header.before') !!}
+    {!! view_render_event('laravel-store.shop.checkout.onepage.header.before') !!}
 
     <!-- Page Header -->
     <div class="flex-wrap">
@@ -26,10 +26,10 @@
                         ? route('shop.home.index')
                         : route('localized.shop.home.index', ['localeCode' => app()->getLocale()]) }}"
                     class="flex min-h-[30px]"
-                    aria-label="@lang('shop::app.checkout.onepage.index.alashab')"
+                    aria-label="@lang('shop::app.checkout.onepage.index.brand')"
                 >
                     <img
-                        src="{{ core()->getCurrentChannel()->logo_url ?? alashab_asset('images/logo.svg') }}"
+                        src="{{ core()->getCurrentChannel()->logo_url ?? asset('Laravel-Store-Logo.svg') }}"
                         alt="{{ config('app.name') }}"
                         width="131"
                         height="29"
@@ -43,19 +43,19 @@
         </div>
     </div>
 
-    {!! view_render_event('alashab.shop.checkout.onepage.header.after') !!}
+    {!! view_render_event('laravel-store.shop.checkout.onepage.header.after') !!}
 
     <!-- Page Content -->
     <div class="container px-[60px] max-lg:px-8 max-sm:px-4">
 
-        {!! view_render_event('alashab.shop.checkout.onepage.breadcrumbs.before') !!}
+        {!! view_render_event('laravel-store.shop.checkout.onepage.breadcrumbs.before') !!}
 
         <!-- Breadcrumbs -->
         @if ((core()->getConfigData('general.general.breadcrumbs.shop')))
             <x-shop::breadcrumbs name="checkout" />
         @endif
 
-        {!! view_render_event('alashab.shop.checkout.onepage.breadcrumbs.after') !!}
+        {!! view_render_event('laravel-store.shop.checkout.onepage.breadcrumbs.after') !!}
 
         <!-- Checkout Vue Component -->
         <v-checkout>
@@ -112,22 +112,23 @@
                             v-if="canPlaceOrder"
                         >
                             <template v-if="cart.payment_method == 'paypal_smart_button'">
-                                {!! view_render_event('alashab.shop.checkout.onepage.summary.paypal_smart_button.before') !!}
+                                {!! view_render_event('laravel-store.shop.checkout.onepage.summary.paypal_smart_button.before') !!}
 
                                 <!-- Paypal Smart Button Vue Component -->
                                 <v-paypal-smart-button></v-paypal-smart-button>
 
-                                {!! view_render_event('alashab.shop.checkout.onepage.summary.paypal_smart_button.after') !!}
+                                {!! view_render_event('laravel-store.shop.checkout.onepage.summary.paypal_smart_button.after') !!}
                             </template>
 
                             <template v-else>
                                 <x-shop::button
                                     type="button"
-                                    class="primary-button w-max rounded-2xl bg-navyBlue px-11 py-3 max-md:mb-4 max-md:w-full max-md:max-w-full max-md:rounded-lg max-sm:py-1.5"
+                                    class="w-max rounded-2xl px-11 py-3 max-md:mb-4 max-md:w-full max-md:max-w-full max-md:rounded-lg max-sm:py-1.5"
                                     :title="trans('shop::app.checkout.onepage.summary.place-order')"
                                     ::disabled="isPlacingOrder"
                                     ::loading="isPlacingOrder"
                                     @click="placeOrder"
+                                    style="background-color: #17253A !important; color: white !important;"
                                 />
                             </template>
                         </div>

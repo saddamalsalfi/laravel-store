@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Database\Seeders\Installer\DatabaseSeeder as BagistoDatabaseSeeder;
+use Database\Seeders\Installer\DatabaseSeeder as InstallerDatabaseSeeder;
 use App\Installer\Events\ComposerEvents;
 use App\Installer\Helpers\DatabaseManager;
 
@@ -25,7 +25,7 @@ class Installer extends Command
      *
      * @var string
      */
-    protected $signature = 'alashab:install
+    protected $signature = 'laravel-store:install
         { --skip-env-check : Skip env check. }
         { --skip-admin-creation : Skip admin creation. }
         { --skip-github-star : Skip GitHub star prompt. }
@@ -36,14 +36,14 @@ class Installer extends Command
      *
      * @var array
      */
-    protected $aliases = ['bagisto:install', 'project:install'];
+    protected $aliases = ['project:install'];
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Alashab Shop installer.';
+    protected $description = 'Laravel Store installer.';
 
     /**
      * Environment details.
@@ -175,7 +175,7 @@ class Installer extends Command
     ];
 
     /**
-    * Install and configure Alashab Shop.
+    * Install and configure Laravel Store.
      */
     public function handle(): void
     {
@@ -209,8 +209,8 @@ class Installer extends Command
         $this->call('db:wipe');
         $this->call('migrate:fresh');
 
-        $this->warn('Step: Seeding basic data for Alashab Shop kickstart...');
-        app(BagistoDatabaseSeeder::class)->run($this->getSeederConfiguration());
+        $this->warn('Step: Seeding basic data for Laravel Store kickstart...');
+        app(InstallerDatabaseSeeder::class)->run($this->getSeederConfiguration());
         $this->components->info('Basic data seeded successfully.');
 
         $this->warn('Step: Linking storage directory...');
@@ -254,7 +254,7 @@ class Installer extends Command
         $this->updateTextTypeEnv(
             'APP_NAME',
             'Please enter the application name',
-            $this->getEnvVariable('APP_NAME', 'Alashab Shop')
+            $this->getEnvVariable('APP_NAME', 'Laravel Store')
         );
 
         $this->updateTextTypeEnv(
@@ -442,18 +442,17 @@ class Installer extends Command
 
             $filePath = storage_path('installed');
 
-            File::put($filePath, 'Alashab Shop is successfully installed.');
+            File::put($filePath, 'Laravel Store is successfully installed.');
 
             $this->info('-----------------------------');
             $this->info('Congratulations!');
-            $this->info('The installation has been finished and you can now use Alashab Shop.');
+            $this->info('The installation has been finished and you can now use Laravel Store.');
             $this->info('Go to '.$this->getEnvVariable('APP_URL').'/'.$this->getEnvVariable('APP_ADMIN_URL', 'admin').' and authenticate with:');
             $this->info('Email: '.$adminEmail);
             $this->info('Password: '.$adminPassword);
             $this->info('Cheers!');
 
-            Event::dispatch('alashab.installed');
-            Event::dispatch('bagisto.installed');
+            Event::dispatch('laravel-store.installed');
         } catch (\Exception $e) {
             return $this->error($e->getMessage());
         }

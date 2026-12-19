@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop DataGrid',
+    'name' => 'LaravelStore DataGrid',
     'version' => core()->version(),
 ];

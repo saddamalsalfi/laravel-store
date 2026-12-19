@@ -12,7 +12,7 @@
         <div class="flex items-center gap-x-2.5">
             <x-admin::datagrid.export src="{{ route('admin.sales.orders.index') }}" />
 
-            {!! view_render_event('alashab.admin.sales.orders.create.before') !!}
+            {!! view_render_event('laravel-store.admin.sales.orders.create.before') !!}
 
             @if (bouncer()->hasPermission('sales.orders.create'))
                 <button
@@ -23,7 +23,7 @@
                 </button>
             @endif
 
-            {!! view_render_event('alashab.admin.sales.orders.create.after') !!}
+            {!! view_render_event('laravel-store.admin.sales.orders.create.after') !!}
         </div>
     </div>
 
@@ -148,7 +148,7 @@
                         >
                         </div>
 
-                        <a :href=`{{ route('admin.sales.orders.view', 1) }}/${record.id}`>
+                        <a :href="`{{ route('admin.sales.orders.index') }}/view/${record.id}`">
                             <span class="icon-sort-right rtl:icon-sort-left cursor-pointer p-1.5 text-xl sm:text-2xl hover:rounded-md hover:bg-gray-200 dark:hover:bg-gray-800 ltr:ml-1 rtl:mr-1"></span>
                         </a>
                     </div>
@@ -189,7 +189,7 @@
                                 <template v-if="isSearching">
                                     <img
                                         class="absolute top-2.5 h-5 w-5 animate-spin ltr:right-3 rtl:left-3"
-                                        src="{{ alashab_asset('images/spinner.svg') }}"
+                                        src="{{ store_asset('images/spinner.svg') }}"
                                     />
                                 </template>
 
@@ -228,7 +228,7 @@
                         >
                             <!-- Placeholder Image -->
                             <img
-                                src="{{ alashab_asset('images/empty-placeholders/customers.svg') }}"
+                                src="{{ store_asset('images/empty-placeholders/customers.svg') }}"
                                 class="h-20 w-20 dark:mix-blend-exclusion dark:invert"
                             />
 

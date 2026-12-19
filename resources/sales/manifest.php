@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop Sales',
+    'name' => 'LaravelStore Sales',
     'version' => core()->version(),
 ];

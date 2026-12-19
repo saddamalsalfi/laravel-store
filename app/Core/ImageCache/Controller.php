@@ -116,7 +116,7 @@ class Controller extends BaseController
         $cacheTime = $template == 'logo' ? 10080 : config('imagecache.lifetime');
 
         if ($template == 'logo') {
-            $path = bagisto_asset(self::DEFAULT_LOGO);
+            $path = store_asset(self::DEFAULT_LOGO);
         } else {
             $template = $this->getTemplate($template);
 

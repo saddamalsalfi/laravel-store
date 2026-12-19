@@ -16,7 +16,7 @@ class TranslationsChecker extends Command
     /**
      * The name and signature of the console command.
      */
-    protected $signature = 'alashab:translations:check
+    protected $signature = 'laravel-store:translations:check
                             {--locale= : Check only a specific locale against EN.}
                             {--package= : Check only a specific package.}
                             {--details : Show detailed error information.}';
@@ -26,7 +26,7 @@ class TranslationsChecker extends Command
      *
      * @var array
      */
-    protected $aliases = ['bagisto:translations:check', 'project:translations:check'];
+    protected $aliases = ['project:translations:check'];
 
     /**
      * The console command description.
@@ -150,7 +150,7 @@ class TranslationsChecker extends Command
     {
         $this->newLine();
 
-        $this->info('🔍 Alashab Shop Translations Checker');
+        $this->info('🔍 Laravel Store Translations Checker');
 
         $this->line('   Canonical Locale: <fg=cyan>'.Str::upper(self::BASE_LOCALE).'</>');
 

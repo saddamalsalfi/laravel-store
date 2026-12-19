@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop CMS',
+    'name' => 'LaravelStore CMS',
     'version' => core()->version(),
 ];

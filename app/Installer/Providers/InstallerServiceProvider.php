@@ -38,8 +38,7 @@ class InstallerServiceProvider extends ServiceProvider
 
         $this->loadTranslationsFrom(base_path('lang/installer'), 'installer');
 
-        Event::listen('alashab.installed', 'App\Installer\Listeners\Installer@installed');
-        Event::listen('bagisto.installed', 'App\Installer\Listeners\Installer@installed');
+        Event::listen('laravel-store.installed', 'App\Installer\Listeners\Installer@installed');
     }
 
     /**

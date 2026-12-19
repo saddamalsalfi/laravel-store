@@ -1,4 +1,4 @@
-{!! view_render_event('alashab.shop.checkout.onepage.address.customer.before') !!}
+{!! view_render_event('laravel-store.shop.checkout.onepage.address.customer.before') !!}
 
 <!-- Customer Address Vue Component -->
 <v-checkout-address-customer
@@ -10,7 +10,7 @@
     <x-shop::shimmer.checkout.onepage.address />
 </v-checkout-address-customer>
 
-{!! view_render_event('alashab.shop.checkout.onepage.address.customer.after') !!}
+{!! view_render_event('laravel-store.shop.checkout.onepage.address.customer.after') !!}
 
 @pushOnce('scripts')
     <script
@@ -246,10 +246,11 @@
                         <!-- Proceed Button -->
                         <div class="mt-4 flex justify-end max-md:my-4">
                             <x-shop::button
-                                class="primary-button rounded-2xl px-11 py-3 max-md:rounded-lg max-sm:w-full max-sm:max-w-full max-sm:py-1.5"
+                                class="rounded-2xl px-11 py-3 max-md:rounded-lg max-sm:w-full max-sm:max-w-full max-sm:py-1.5"
                                 :title="trans('shop::app.checkout.onepage.address.proceed')"
                                 ::loading="isStoring"
                                 ::disabled="isStoring"
+                                style="background-color: #17253A !important; color: white !important;"
                             />
                         </div>
                     </form>
@@ -315,10 +316,11 @@
                         <!-- Save Button -->
                         <div class="mt-4 flex justify-end">
                             <x-shop::button
-                                class="primary-button rounded-2xl px-11 py-3 max-md:rounded-lg max-sm:w-full max-sm:max-w-full max-sm:py-1.5"
+                                class="rounded-2xl px-11 py-3 max-md:rounded-lg max-sm:w-full max-sm:max-w-full max-sm:py-1.5"
                                 :title="trans('shop::app.checkout.onepage.address.save')"
                                 ::loading="isStoring"
                                 ::disabled="isStoring"
+                                style="background-color: #17253A !important; color: white !important;"
                             />
                         </div>
                     </form>

@@ -1,4 +1,4 @@
-{!! view_render_event('alashab.shop.layout.footer.before') !!}
+{!! view_render_event('laravel-store.shop.layout.footer.before') !!}
 
 <!--
     The category repository is injected directly here because there is no way
@@ -25,31 +25,31 @@
 
     $siteUrl = url('/');
 
-    $siteLink = '<a href="'.e($siteUrl).'" target="_self" rel="noopener">'.e($siteName).'</a>';
+    $siteLink = '<a href="' . e($siteUrl) . '" target="_self" rel="noopener">' . e($siteName) . '</a>';
 
     $copyrightTemplate = core()->getConfigData('general.content.footer.copyright_content')
         ?: trans('shop::app.components.layouts.footer.footer-text', [
             'current_year' => '{CURRENT_YEAR}',
-            'site_name'    => '{SITE_NAME}',
+            'site_name' => '{SITE_NAME}',
         ]);
 
     $copyrightContent = strtr($copyrightTemplate, [
         '{CURRENT_YEAR}' => date('Y'),
-        '{SITE_NAME}'    => e($siteName),
-        '{SITE_URL}'     => e($siteUrl),
-        '{SITE_LINK}'    => $siteLink,
+        '{SITE_NAME}' => e($siteName),
+        '{SITE_URL}' => e($siteUrl),
+        '{SITE_LINK}' => $siteLink,
         '{السنة الحالية}' => date('Y'),
-        '{اسم الموقع}'    => e($siteName),
-        '{رابط الموقع}'   => e($siteUrl),
+        '{اسم الموقع}' => e($siteName),
+        '{رابط الموقع}' => e($siteUrl),
     ]);
 
     if (
-        ! empty($siteName)
+        !empty($siteName)
         && str_contains($copyrightContent, $siteName)
-        && ! str_contains($copyrightContent, '<a')
+        && !str_contains($copyrightContent, '<a')
     ) {
         $copyrightContent = preg_replace(
-            '/'.preg_quote($siteName, '/').'/',
+            '/' . preg_quote($siteName, '/') . '/',
             $siteLink,
             $copyrightContent,
             1
@@ -57,16 +57,16 @@
     }
 
     $customization = $themeCustomizationRepository->findOneWhere([
-        'type'       => 'footer_links',
-        'status'     => 1,
+        'type' => 'footer_links',
+        'status' => 1,
         'theme_code' => $channel->theme,
         'channel_id' => $channel->id,
     ]);
 
     $localizePath = static function (string $path) use ($currentLocaleCode, $defaultLocaleCode, $localeCodes): string {
-        $segments = array_values(array_filter(explode('/', trim($path, '/')), static fn ($segment) => $segment !== ''));
+        $segments = array_values(array_filter(explode('/', trim($path, '/')), static fn($segment) => $segment !== ''));
 
-        if (! empty($segments) && in_array($segments[0], $localeCodes, true)) {
+        if (!empty($segments) && in_array($segments[0], $localeCodes, true)) {
             array_shift($segments);
         }
 
@@ -74,15 +74,24 @@
             array_unshift($segments, $currentLocaleCode);
         }
 
-        $localizedPath = '/'.implode('/', $segments);
+        $localizedPath = '/' . implode('/', $segments);
 
         return $localizedPath === '//' || $localizedPath === ''
             ? '/'
             : $localizedPath;
     };
 
-    $resolveFooterUrl = static function (?string $rawUrl) use ($localizePath, $currentHost): string {
-        $rawUrl = trim((string) $rawUrl);
+    $appUrlHost = parse_url((string) config('app.url'), PHP_URL_HOST);
+
+    $resolveFooterUrl = static function (array $link) use ($localizePath, $currentHost, $appUrlHost): string {
+        $linkType = strtolower(trim((string) ($link['link_type'] ?? '')));
+        $cmsSlug = trim((string) ($link['cms_page_slug'] ?? ''));
+
+        if ($linkType === 'cms' && $cmsSlug !== '') {
+            return $localizePath('/page/' . ltrim($cmsSlug, '/'));
+        }
+
+        $rawUrl = trim((string) ($link['url'] ?? ''));
 
         if ($rawUrl === '') {
             return '#';
@@ -105,170 +114,81 @@
         $isAbsolute = isset($parts['scheme']) || isset($parts['host']) || str_starts_with($rawUrl, '//');
 
         if ($isAbsolute) {
-            if (isset($parts['host']) && strcasecmp($parts['host'], $currentHost) !== 0) {
+            $linkHost = strtolower((string) ($parts['host'] ?? ''));
+
+            $internalHosts = array_filter([
+                strtolower((string) $currentHost),
+                strtolower((string) $appUrlHost),
+                '127.0.0.1',
+                'localhost',
+            ]);
+
+            if ($linkHost !== '' && ! in_array($linkHost, $internalHosts, true)) {
                 return $rawUrl;
             }
-
-            $scheme = $parts['scheme'] ?? null;
-            $host = $parts['host'] ?? null;
-            $port = isset($parts['port']) ? ':'.$parts['port'] : '';
-
-            $userInfo = '';
-
-            if (isset($parts['user'])) {
-                $userInfo = $parts['user'];
-
-                if (isset($parts['pass'])) {
-                    $userInfo .= ':'.$parts['pass'];
-                }
-
-                $userInfo .= '@';
-            }
-
-            $base = $host
-                ? ($scheme ? $scheme.'://' : '//').$userInfo.$host.$port
-                : '';
-
-            $path = $localizePath($parts['path'] ?? '/');
-            $query = isset($parts['query']) ? '?'.$parts['query'] : '';
-            $fragment = isset($parts['fragment']) ? '#'.$parts['fragment'] : '';
-
-            return $base.$path.$query.$fragment;
         }
 
         $path = $localizePath($parts['path'] ?? '/');
-        $query = isset($parts['query']) ? '?'.$parts['query'] : '';
-        $fragment = isset($parts['fragment']) ? '#'.$parts['fragment'] : '';
+        $query = isset($parts['query']) ? '?' . $parts['query'] : '';
+        $fragment = isset($parts['fragment']) ? '#' . $parts['fragment'] : '';
 
-        return $path.$query.$fragment;
+        return $path . $query . $fragment;
     };
 @endphp
 
-<footer class="mt-9 bg-lightOrange max-sm:mt-10">
-    <div class="flex justify-between gap-x-6 gap-y-8 p-[60px] max-1060:flex-col-reverse max-md:gap-5 max-md:p-8 max-sm:px-4 max-sm:py-5">
-        <!-- For Desktop View -->
-        <div
-            class="flex flex-wrap items-start gap-24 max-1180:gap-6 max-1060:hidden"
-            v-pre
-        >
-            @if ($customization?->options)
-                @foreach ($customization->options as $footerLinkSection)
-                    <ul class="grid gap-5 text-sm">
-                        @php
-                            usort($footerLinkSection, function ($a, $b) {
-                                return $a['sort_order'] - $b['sort_order'];
-                            });
-                        @endphp
+<footer class="text-white mt-16 max-sm:mt-10 relative" style="background-color: #17253A;" dir="{{ core()->getCurrentLocale()->direction }}">
 
-                        @foreach ($footerLinkSection as $link)
-                            <li>
-                                <a href="{{ $resolveFooterUrl($link['url'] ?? null) }}">
-                                    {{ $link['title'] }}
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                @endforeach
-            @endif
+    <div style="height: 4px; width: 100%; background-color: #F04B3A;"></div>
+
+    <!-- Main footer columns -->
+    <div class="max-w-7xl mx-auto px-8 md:px-16"
+        style="padding-top: 3rem; padding-bottom: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3rem;">
+
+        <!-- Col 1: Brand -->
+        <div class="flex flex-col max-w-sm gap-4">
+            <a href="{{ url('/') }}" aria-label="{{ $siteName }}">
+                <img
+                    src="{{ $channel->logo_url ?? asset('Laravel-Store-Logo-Dark.svg') }}"
+                    alt="{{ $siteName }}"
+                    class="h-12 object-contain"
+                >
+            </a>
+            <p class="text-sm leading-loose" style="color: #CBD5E1;">
+                {{ $siteName }}
+            </p>
         </div>
 
-        <!-- For Mobile view -->
-        <x-shop::accordion
-            :is-active="false"
-            class="hidden !w-full rounded-xl !border-2 !border-[#e9decc] max-1060:block max-sm:rounded-lg"
-        >
-            <x-slot:header class="rounded-t-lg bg-[#F1EADF] font-medium max-md:p-2.5 max-sm:px-3 max-sm:py-2 max-sm:text-sm">
-                @lang('shop::app.components.layouts.footer.footer-content')
-            </x-slot>
+        <!-- Col 2: Important links -->
+        @if ($customization?->options)
+            <div class="flex flex-col">
+                <h3 class="text-lg font-semibold text-white mb-6">
+                    @lang('shop::app.components.layouts.footer.about-us')
+                </h3>
 
-            <x-slot:content class="flex justify-between !bg-transparent !p-4">
-                @if ($customization?->options)
+                <div
+                    style="display: grid; grid-template-rows: repeat(5, min-content); grid-auto-flow: column; gap: 0.5rem 2rem; justify-content: start;">
                     @foreach ($customization->options as $footerLinkSection)
-                        <ul
-                            class="grid gap-5 text-sm"
-                            v-pre
-                        >
-                            @php
-                                usort($footerLinkSection, function ($a, $b) {
-                                    return $a['sort_order'] - $b['sort_order'];
-                                });
-                            @endphp
-
-                            @foreach ($footerLinkSection as $link)
-                                <li>
-                                    <a
-                                        href="{{ $resolveFooterUrl($link['url'] ?? null) }}"
-                                        class="text-sm font-medium max-sm:text-xs"
-                                    >
-                                        {{ $link['title'] }}
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
+                        @foreach ($footerLinkSection as $link)
+                            <a href="{{ $resolveFooterUrl($link) }}"
+                                class="text-sm transition-colors" style="color: #CBD5E1;"
+                                onmouseover="this.style.color='#F04B3A'"
+                                onmouseout="this.style.color='#CBD5E1'">{{ $link['title'] }}</a>
+                        @endforeach
                     @endforeach
-                @endif
-            </x-slot>
-        </x-shop::accordion>
-
-        {!! view_render_event('alashab.shop.layout.footer.newsletter_subscription.before') !!}
-
-        <!-- News Letter subscription -->
-        @if (core()->getConfigData('customer.settings.newsletter.subscription'))
-            <div class="grid gap-2.5">
-                <p
-                    class="max-w-[288px] text-3xl italic leading-[45px] text-navyBlue max-md:text-2xl max-sm:text-lg"
-                    role="heading"
-                    aria-level="2"
-                >
-                    @lang('shop::app.components.layouts.footer.newsletter-text')
-                </p>
-
-                <p class="text-xs">
-                    @lang('shop::app.components.layouts.footer.subscribe-stay-touch')
-                </p>
-
-                <div>
-                    <x-shop::form
-                        :action="route('shop.subscription.store')"
-                        class="mt-2.5 rounded max-sm:mt-0"
-                    >
-                        <div class="relative w-full">
-                            <x-shop::form.control-group.control
-                                type="email"
-                                class="block w-[420px] max-w-full rounded-xl border-2 border-[#e9decc] bg-[#F1EADF] px-5 py-4 text-base max-1060:w-full max-md:p-3.5 max-sm:mb-0 max-sm:rounded-lg max-sm:border-2 max-sm:p-2 max-sm:text-sm"
-                                name="email"
-                                rules="required|email"
-                                label="Email"
-                                :aria-label="trans('shop::app.components.layouts.footer.email')"
-                                placeholder="email@example.com"
-                            />
-    
-                            <x-shop::form.control-group.error control-name="email" />
-    
-                            <button
-                                type="submit"
-                                class="absolute top-1.5 flex w-max items-center rounded-xl bg-white px-7 py-2.5 font-medium hover:bg-zinc-100 ltr:right-2 rtl:left-2 max-md:top-1 max-md:px-5 max-md:text-xs max-sm:mt-0 max-sm:rounded-lg max-sm:px-4 max-sm:py-2"
-                            >
-                                @lang('shop::app.components.layouts.footer.subscribe')
-                            </button>
-                        </div>
-                    </x-shop::form>
                 </div>
             </div>
         @endif
-
-        {!! view_render_event('alashab.shop.layout.footer.newsletter_subscription.after') !!}
     </div>
 
-    <div class="flex justify-between bg-[#F1EADF] px-[60px] py-3.5 max-md:justify-center max-sm:px-5">
-        {!! view_render_event('alashab.shop.layout.footer.footer_text.before') !!}
+    <div style="margin: 0 4rem; height: 1px; background: rgba(94, 108, 128, 0.35);"></div>
 
-        <p class="text-sm text-zinc-600 max-md:text-center">
-            {!! $copyrightContent !!}
-        </p>
-
-        {!! view_render_event('alashab.shop.layout.footer.footer_text.after') !!}
+    <!-- Bottom copyright bar -->
+    <div class="max-w-7xl mx-auto px-8 md:px-16 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px]"
+        style="padding-top: 1.25rem; padding-bottom: 1.25rem; color: #CBD5E1;">
+        <p>{!! $copyrightContent !!}</p>
     </div>
+
 </footer>
 
-{!! view_render_event('alashab.shop.layout.footer.after') !!}
+
+{!! view_render_event('laravel-store.shop.layout.footer.after') !!}

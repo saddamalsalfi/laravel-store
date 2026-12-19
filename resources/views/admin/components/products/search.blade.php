@@ -38,7 +38,7 @@
                         <template v-if="isSearching">
                             <img
                                 class="absolute top-2.5 h-5 w-5 animate-spin ltr:right-3 rtl:left-3"
-                                src="{{ alashab_asset('images/spinner.svg') }}"
+                                src="{{ store_asset('images/spinner.svg') }}"
                             />
                         </template>
 
@@ -83,7 +83,7 @@
                                 :class="{'border border-dashed border-gray-300 dark:border-gray-800 dark:mix-blend-exclusion dark:invert': ! product.images.length}"
                             >
                                 <template v-if="! product.images.length">
-                                    <img src="{{ alashab_asset('images/product-placeholders/front.svg') }}">
+                                    <img src="{{ store_asset('images/product-placeholders/front.svg') }}">
                                 
                                     <p class="absolute bottom-1.5 w-full text-center text-[6px] font-semibold text-gray-400">
                                         @lang('admin::app.components.products.search.product-image')
@@ -127,7 +127,7 @@
                 >
                     <!-- Placeholder Image -->
                     <img
-                        src="{{ alashab_asset('images/icon-add-product.svg') }}"
+                        src="{{ store_asset('images/icon-add-product.svg') }}"
                         class="h-20 w-20 dark:mix-blend-exclusion dark:invert"
                     />
 

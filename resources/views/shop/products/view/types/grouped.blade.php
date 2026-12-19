@@ -1,5 +1,5 @@
 @if ($product->type == 'grouped')
-    {!! view_render_event('alashab.shop.products.view.grouped_products.before', ['product' => $product]) !!}
+    {!! view_render_event('laravel-store.shop.products.view.grouped_products.before', ['product' => $product]) !!}
 
     <div class="w-[455px] max-w-full max-sm:w-full">
         @php
@@ -39,5 +39,5 @@
         
     </div>
 
-    {!! view_render_event('alashab.shop.products.view.grouped_products.before', ['product' => $product]) !!}
+    {!! view_render_event('laravel-store.shop.products.view.grouped_products.before', ['product' => $product]) !!}
 @endif

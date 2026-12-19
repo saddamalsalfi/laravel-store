@@ -6,7 +6,7 @@ use Exception;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Database\Seeders\Installer\DatabaseSeeder as BagistoDatabaseSeeder;
+use Database\Seeders\Installer\DatabaseSeeder as InstallerDatabaseSeeder;
 use Database\Seeders\Installer\ProductTableSeeder;
 
 class DatabaseManager
@@ -79,7 +79,7 @@ class DatabaseManager
         ];
 
         try {
-            app(BagistoDatabaseSeeder::class)->run($data['parameter']);
+            app(InstallerDatabaseSeeder::class)->run($data['parameter']);
 
             $this->storageLink();
         } catch (Exception $e) {

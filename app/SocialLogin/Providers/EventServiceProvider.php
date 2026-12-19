@@ -14,7 +14,7 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Event::listen('bagisto.shop.customers.login_form_controls.after', function ($viewRenderEventManager) {
+        Event::listen('laravel-store.shop.customers.login_form_controls.after', function ($viewRenderEventManager) {
             $viewRenderEventManager->addTemplate('social_login::shop.customers.session.social-links');
         });
     }

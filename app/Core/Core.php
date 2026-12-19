@@ -20,18 +20,11 @@ class Core
     use CurrencyFormatter;
 
     /**
-     * The Bagisto version.
+     * The Laravel Store version.
      *
      * @var string
      */
-    const BAGISTO_VERSION = '1.0.1';
-
-    /**
-     * The Alashab Shop version.
-     *
-     * @var string
-     */
-    const ALASHAB_VERSION = self::BAGISTO_VERSION;
+    const STORE_VERSION = '1.0.1';
 
     /**
      * Current Channel.
@@ -114,13 +107,13 @@ class Core
     }
 
     /**
-     * Get the version number of the Bagisto.
+     * Get the version number of Laravel Store.
      *
      * @return string
      */
     public function version()
     {
-        return static::ALASHAB_VERSION;
+        return static::STORE_VERSION;
     }
 
     /**

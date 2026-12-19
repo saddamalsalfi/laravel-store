@@ -22,7 +22,7 @@
                     <div class="flex min-w-[200px] flex-1 gap-2.5">
                         <div class="h-[60px] max-h-[60px] w-full max-w-[60px] dark:mix-blend-exclusion dark:invert">
                             <img
-                                src="{{ alashab_asset('images/total-sales.svg')}}"
+                                src="{{ store_asset('images/total-sales.svg')}}"
                                 title="@lang('admin::app.dashboard.index.today-sales')"
                             >
                         </div>
@@ -58,7 +58,7 @@
                     <div class="flex min-w-[200px] flex-1 gap-2.5">
                         <div class="h-[60px] max-h-[60px] w-full max-w-[60px] dark:mix-blend-exclusion dark:invert">
                             <img
-                                src="{{ alashab_asset('images/total-orders.svg')}}"
+                                src="{{ store_asset('images/total-orders.svg')}}"
                                 title="@lang('admin::app.dashboard.index.today-orders')"
                             >
                         </div>
@@ -94,7 +94,7 @@
                     <div class="flex min-w-[200px] flex-1 gap-2.5">
                         <div class="h-[60px] max-h-[60px] w-full max-w-[60px] dark:mix-blend-exclusion dark:invert">
                             <img
-                                src="{{ alashab_asset('images/customers.svg')}}"
+                                src="{{ store_asset('images/customers.svg')}}"
                                 title="@lang('admin::app.dashboard.index.today-customers')"
                             >
                         </div>

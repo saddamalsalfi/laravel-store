@@ -56,7 +56,7 @@
             </div>
         </div>
 
-        {!! view_render_event('alashab.shop.customers.account.gdpr.list.before') !!}
+        {!! view_render_event('laravel-store.shop.customers.account.gdpr.list.before') !!}
 
         <!-- For Desktop View -->
         <div class="max-md:hidden">
@@ -153,12 +153,12 @@
             </x-shop::datagrid>
         </div>
 
-        {!! view_render_event('alashab.shop.customers.account.gdpr.list.after') !!}
+        {!! view_render_event('laravel-store.shop.customers.account.gdpr.list.after') !!}
     </div>
 
     <!-- Login Form -->
     <x-shop::form action="{{ route('shop.customers.account.gdpr.store') }}">
-        {!! view_render_event('alashab.shop.customers.account.gdpr.request.form_controls.before') !!}
+        {!! view_render_event('laravel-store.shop.customers.account.gdpr.request.form_controls.before') !!}
 
         <x-shop::modal ref="loginModel">
             <!-- Modal Header -->
@@ -230,6 +230,6 @@
             </x-slot>
         </x-shop::modal>
 
-        {!! view_render_event('alashab.shop.customers.account.gdpr.request.form_controls.after') !!}
+        {!! view_render_event('laravel-store.shop.customers.account.gdpr.request.form_controls.after') !!}
     </x-shop::form>
 </x-shop::layouts.account>

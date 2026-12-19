@@ -4,14 +4,14 @@
         @lang('admin::app.settings.data-transfer.imports.edit.title')
     </x-slot>
 
-    {!! view_render_event('alashab.admin.settings.data_transfer.imports.create.before', ['import' => $import]) !!}
+    {!! view_render_event('laravel-store.admin.settings.data_transfer.imports.create.before', ['import' => $import]) !!}
 
     <x-admin::form
         :action="route('admin.settings.data_transfer.imports.update', $import->id)"
         method="PUT"
         enctype="multipart/form-data"
     >
-        {!! view_render_event('alashab.admin.settings.data_transfer.imports.create.create_form_controls.before', ['import' => $import]) !!}
+        {!! view_render_event('laravel-store.admin.settings.data_transfer.imports.create.create_form_controls.before', ['import' => $import]) !!}
 
         <!-- Page Header -->
         <div class="flex items-center justify-between">
@@ -42,7 +42,7 @@
         <div class="mt-3.5 flex gap-2.5 max-xl:flex-wrap">
             <!-- Left Container -->
             <div class="flex flex-1 flex-col gap-2 max-xl:flex-auto">
-                {!! view_render_event('alashab.admin.settings.data_transfer.imports.create.card.general.before', ['import' => $import]) !!}
+                {!! view_render_event('laravel-store.admin.settings.data_transfer.imports.create.card.general.before', ['import' => $import]) !!}
 
                 <!-- Setup Import Panel -->
                 <div class="box-shadow rounded bg-white p-4 dark:bg-gray-900">
@@ -159,12 +159,12 @@
                     </x-admin::form.control-group>
                 </div>
 
-                {!! view_render_event('alashab.admin.settings.data_transfer.imports.create.card.general.after', ['import' => $import]) !!}
+                {!! view_render_event('laravel-store.admin.settings.data_transfer.imports.create.card.general.after', ['import' => $import]) !!}
             </div>
 
             <!-- Right Container -->
             <div class="flex w-[360px] max-w-full flex-col gap-2 max-sm:w-full">
-                {!! view_render_event('alashab.admin.settings.data_transfer.imports.create.card.accordion.settings.before', ['import' => $import]) !!}
+                {!! view_render_event('laravel-store.admin.settings.data_transfer.imports.create.card.accordion.settings.before', ['import' => $import]) !!}
 
                 <!-- Settings Panel -->
                 <x-admin::accordion>
@@ -273,10 +273,10 @@
                     </x-slot>
                 </x-admin::accordion>
 
-                {!! view_render_event('alashab.admin.settings.data_transfer.imports.create.card.accordion.settings.after', ['import' => $import]) !!}
+                {!! view_render_event('laravel-store.admin.settings.data_transfer.imports.create.card.accordion.settings.after', ['import' => $import]) !!}
             </div>
         </div>
 
-        {!! view_render_event('alashab.admin.settings.data_transfer.imports.create.create_form_controls.after', ['import' => $import]) !!}
+        {!! view_render_event('laravel-store.admin.settings.data_transfer.imports.create.create_form_controls.after', ['import' => $import]) !!}
     </x-admin::form>
 </x-admin::layouts>

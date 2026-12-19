@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop Notification',
+    'name' => 'LaravelStore Notification',
     'version' => core()->version(),
 ];

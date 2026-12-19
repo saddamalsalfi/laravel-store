@@ -1,8 +1,8 @@
-{!! view_render_event('alashab.admin.catalog.product.edit.booking.event.before', ['product' => $product]) !!}
+{!! view_render_event('laravel-store.admin.catalog.product.edit.booking.event.before', ['product' => $product]) !!}
 
 <v-event-booking></v-event-booking>
 
-{!! view_render_event('alashab.admin.catalog.product.edit.booking.event.after', ['product' => $product]) !!}
+{!! view_render_event('laravel-store.admin.catalog.product.edit.booking.event.after', ['product' => $product]) !!}
 
 @pushOnce('scripts')
     <script

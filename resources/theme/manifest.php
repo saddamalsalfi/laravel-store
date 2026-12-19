@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop Theme',
+    'name' => 'LaravelStore Theme',
     'version' => core()->version(),
 ];

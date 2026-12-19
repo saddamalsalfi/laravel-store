@@ -12,7 +12,7 @@
 >
     <head>
 
-        {!! view_render_event('alashab.shop.layout.head.before') !!}
+        {!! view_render_event('laravel-store.shop.layout.head.before') !!}
 
         <title>{{ $title ?? '' }}</title>
 
@@ -41,18 +41,18 @@
         >
         <meta 
             name="generator" 
-            content="Alashab Shop"
+            content="Laravel Store"
         >
 
         @stack('meta')
 
         <link
             rel="icon"
-            sizes="16x16"
-            href="{{ core()->getCurrentChannel()->favicon_url ?? alashab_asset('images/favicon.ico') }}"
+            type="image/svg+xml"
+            href="{{ core()->getCurrentChannel()->favicon_url ?? asset('Laravel-Store-Icon.svg') }}"
         />
 
-        @alashabVite(['src/Resources/assets/css/app.css', 'src/Resources/assets/js/app.js'])
+        @storeVite(['src/Resources/assets/css/app.css', 'src/Resources/assets/js/app.js'])
 
         <link
             rel="preconnect"
@@ -108,12 +108,12 @@
             </script>
         @endif
 
-        {!! view_render_event('alashab.shop.layout.head.after') !!}
+        {!! view_render_event('laravel-store.shop.layout.head.after') !!}
 
     </head>
 
     <body>
-        {!! view_render_event('alashab.shop.layout.body.before') !!}
+        {!! view_render_event('laravel-store.shop.layout.body.before') !!}
 
         <a
             href="#main"
@@ -122,7 +122,7 @@
             Skip to main content
         </a>
 
-        <!-- Built With Alashab Shop -->
+        <!-- Built With Laravel Store -->
         <div id="app">
             <!-- Flash Message Blade Component -->
             <x-shop::flash-group />
@@ -142,15 +142,14 @@
                 <x-shop::layouts.cookie />
             @endif
 
-            {!! view_render_event('alashab.shop.layout.content.before') !!}
+            {!! view_render_event('laravel-store.shop.layout.content.before') !!}
 
             <!-- Page Content Blade Component -->
             <main id="main" class="bg-white">
                 {{ $slot }}
             </main>
 
-            {!! view_render_event('alashab.shop.layout.content.after') !!}
-
+            {!! view_render_event('laravel-store.shop.layout.content.after') !!}
 
             <!-- Page Services Blade Component -->
             @if ($hasFeature)
@@ -161,13 +160,14 @@
             @if ($hasFooter)
                 <x-shop::layouts.footer />
             @endif
+
         </div>
 
-        {!! view_render_event('alashab.shop.layout.body.after') !!}
+        {!! view_render_event('laravel-store.shop.layout.body.after') !!}
 
         @stack('scripts')
 
-        {!! view_render_event('alashab.shop.layout.vue-app-mount.before') !!}
+        {!! view_render_event('laravel-store.shop.layout.vue-app-mount.before') !!}
         <script>
             /**
              * Load event, the purpose of using the event is to mount the application
@@ -180,7 +180,7 @@
             });
         </script>
 
-        {!! view_render_event('alashab.shop.layout.vue-app-mount.after') !!}
+        {!! view_render_event('laravel-store.shop.layout.vue-app-mount.after') !!}
 
         @php($shopCustomJavascript = core()->getConfigData('general.content.custom_scripts.custom_javascript'))
 
@@ -205,5 +205,6 @@
                 })();
             </script>
         @endif
+
     </body>
 </html>

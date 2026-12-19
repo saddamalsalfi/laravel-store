@@ -111,7 +111,7 @@ class Channel extends TranslatableModel implements ChannelContract
      */
     public function logo_url()
     {
-        if (! $this->logo) {
+        if (! $this->logo || ! Storage::exists($this->logo)) {
             return;
         }
 
@@ -131,7 +131,7 @@ class Channel extends TranslatableModel implements ChannelContract
      */
     public function favicon_url()
     {
-        if (! $this->favicon) {
+        if (! $this->favicon || ! Storage::exists($this->favicon)) {
             return;
         }
 

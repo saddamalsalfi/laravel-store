@@ -38,12 +38,8 @@ class ThemeServiceProvider extends ServiceProvider
     {
         // Migrations moved to database/migrations
 
-        Blade::directive('bagistoVite', function ($expression) {
-            return "<?php echo themes()->setBagistoVite({$expression})->toHtml(); ?>";
-        });
-
-        Blade::directive('alashabVite', function ($expression) {
-            return "<?php echo themes()->setAlashabVite({$expression})->toHtml(); ?>";
+        Blade::directive('storeVite', function ($expression) {
+            return "<?php echo themes()->setStoreVite({$expression})->toHtml(); ?>";
         });
     }
 }

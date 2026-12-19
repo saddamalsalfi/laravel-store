@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop Cart Rule',
+    'name' => 'LaravelStore Cart Rule',
     'version' => core()->version(),
 ];

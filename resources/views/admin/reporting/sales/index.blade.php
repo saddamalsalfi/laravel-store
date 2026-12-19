@@ -66,7 +66,7 @@
     </div>
 
     @pushOnce('scripts')
-        <script type="module" src="{{ alashab_asset('js/chart.js') }}"></script>
+        <script type="module" src="{{ store_asset('js/chart.js') }}"></script>
 
         <script
             type="text/x-template"

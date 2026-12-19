@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop Payment',
+    'name' => 'LaravelStore Payment',
     'version' => core()->version(),
 ];

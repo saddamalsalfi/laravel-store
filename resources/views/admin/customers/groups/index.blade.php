@@ -3,11 +3,11 @@
         @lang('admin::app.customers.groups.index.title')
     </x-slot>
 
-    {!! view_render_event('alashab.admin.customers.groups.create.before') !!}
+    {!! view_render_event('laravel-store.admin.customers.groups.create.before') !!}
 
     <v-create-group />
 
-    {!! view_render_event('alashab.admin.customers.groups.create.after') !!}
+    {!! view_render_event('laravel-store.admin.customers.groups.create.after') !!}
 
     @pushOnce('scripts')
         <script
@@ -36,7 +36,7 @@
                     </div>
                 </div>
 
-                {!! view_render_event('alashab.admin.customers.groups.list.before') !!}
+                {!! view_render_event('laravel-store.admin.customers.groups.list.before') !!}
 
                 <x-admin::datagrid src="{{ route('admin.customers.groups.index') }}" ref="datagrid">
                     <template #body="{
@@ -95,7 +95,7 @@
                     </template>
                 </x-admin::datagrid>
 
-                {!! view_render_event('alashab.admin.customers.groups.list.after') !!}
+                {!! view_render_event('laravel-store.admin.customers.groups.list.after') !!}
 
                 <!-- Modal Form -->
                 <x-admin::form

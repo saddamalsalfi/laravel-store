@@ -31,21 +31,21 @@
                 </h2>
             </div>
 
-            {!! view_render_event('alashab.shop.customers.account.profile.edit_button.before') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.edit_button.before') !!}
 
             <a
                 href="{{ route('shop.customers.account.profile.edit') }}"
-                class="secondary-button border-zinc-200 px-5 py-3 font-normal max-md:rounded-lg max-md:py-2 max-sm:py-1.5 max-sm:text-sm"
+                class="bg-[#1a6b3c] hover:bg-[#0d4a26] text-white rounded-[40px] px-8 py-3 font-bold transition-transform hover:-translate-y-1 shadow-sm max-md:rounded-2xl max-md:py-2 max-sm:py-1.5 max-sm:text-sm"
             >
                 @lang('shop::app.customers.account.profile.index.edit')
             </a>
 
-            {!! view_render_event('alashab.shop.customers.account.profile.edit_button.after') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.edit_button.after') !!}
         </div>
 
         <!-- Profile Information -->
-        <div class="grid grid-cols-1 mt-8 gap-y-6 max-md:mt-5 max-sm:gap-y-4">
-            {!! view_render_event('alashab.shop.customers.account.profile.first_name.before') !!}
+        <div class="bg-white rounded-[40px] shadow-sm border border-gray-100 p-8 mt-8 grid grid-cols-1 gap-y-6 max-md:p-4 max-md:mt-5 max-sm:gap-y-4">
+            {!! view_render_event('laravel-store.shop.customers.account.profile.first_name.before') !!}
 
             <div class="grid w-full grid-cols-[2fr_3fr] border-b border-zinc-200 px-8 py-3 max-md:px-0">
                 <p class="text-sm font-medium">
@@ -57,9 +57,9 @@
                 </p>
             </div>
 
-            {!! view_render_event('alashab.shop.customers.account.profile.first_name.after') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.first_name.after') !!}
 
-            {!! view_render_event('alashab.shop.customers.account.profile.last_name.before') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.last_name.before') !!}
 
             <div class="grid w-full grid-cols-[2fr_3fr] border-b border-zinc-200 px-8 py-3 max-md:px-0">
                 <p class="text-sm font-medium">
@@ -71,9 +71,9 @@
                 </p>
             </div>
 
-            {!! view_render_event('alashab.shop.customers.account.profile.last_name.after') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.last_name.after') !!}
 
-            {!! view_render_event('alashab.shop.customers.account.profile.gender.before') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.gender.before') !!}
 
             <div class="grid w-full grid-cols-[2fr_3fr] border-b border-zinc-200 px-8 py-3 max-md:px-0">
                 <p class="text-sm font-medium">
@@ -88,9 +88,9 @@
                 </p>
             </div>
 
-            {!! view_render_event('alashab.shop.customers.account.profile.gender.after') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.gender.after') !!}
 
-            {!! view_render_event('alashab.shop.customers.account.profile.date_of_birth.before') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.date_of_birth.before') !!}
 
             <div class="grid w-full grid-cols-[2fr_3fr] border-b border-zinc-200 px-8 py-3 max-md:px-0">
                 <p class="text-sm font-medium">
@@ -105,9 +105,9 @@
                 </p>
             </div>
 
-            {!! view_render_event('alashab.shop.customers.account.profile.date_of_birth.after') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.date_of_birth.after') !!}
 
-            {!! view_render_event('alashab.shop.customers.account.profile.email.before') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.email.before') !!}
 
             <div class="grid w-full grid-cols-[2fr_3fr] border-b border-zinc-200 px-8 py-3 max-md:px-0">
                 <p class="text-sm font-medium">
@@ -122,19 +122,19 @@
                 </p>
             </div>
             
-            {!! view_render_event('alashab.shop.customers.account.profile.email.after') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.email.after') !!}
 
-            {!! view_render_event('alashab.shop.customers.account.profile.delete.before') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.delete.before') !!}
 
             <!-- Profile Delete modal -->
             <x-shop::form action="{{ route('shop.customers.account.profile.destroy') }}">
                 <x-shop::modal>
                     <x-slot:toggle>
-                        <div class="py-3 primary-button rounded-2xl px-11 max-md:hidden max-md:rounded-lg">
+                        <div class="py-3 bg-red-600 hover:bg-red-700 text-white text-center rounded-full px-11 max-md:hidden max-md:rounded-lg cursor-pointer transition-transform hover:-translate-y-1 shadow-sm">
                             @lang('shop::app.customers.account.profile.index.delete-profile')
                         </div>
 
-                        <div class="rounded-2xl py-3 text-center font-medium text-red-500 max-md:w-full max-md:max-w-full max-md:py-1.5 md:hidden">
+                        <div class="rounded-full py-3 text-center font-medium text-red-500 bg-red-50 max-md:w-full max-md:max-w-full max-md:py-1.5 md:hidden">
                             @lang('shop::app.customers.account.profile.index.delete-profile')
                         </div>
                     </x-slot>
@@ -166,7 +166,7 @@
                     <x-slot:footer>
                         <button
                             type="submit"
-                            class="flex py-3 primary-button rounded-2xl px-11 max-md:rounded-lg max-md:px-6 max-md:text-sm"
+                            class="flex py-3 bg-red-600 hover:bg-red-700 text-white rounded-[40px] px-11 max-md:rounded-lg max-md:px-6 max-md:text-sm font-bold shadow-md transition-transform hover:-translate-y-1"
                         >
                             @lang('shop::app.customers.account.profile.index.delete')
                         </button>
@@ -174,7 +174,7 @@
                 </x-shop::modal>
             </x-shop::form>
 
-            {!! view_render_event('alashab.shop.customers.account.profile.delete.after') !!}
+            {!! view_render_event('laravel-store.shop.customers.account.profile.delete.after') !!}
 
         </div>
     </div>

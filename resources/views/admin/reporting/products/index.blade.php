@@ -64,7 +64,7 @@
     @pushOnce('scripts')
         <script
             type="module"
-            src="{{ alashab_asset('js/chart.js') }}"
+            src="{{ store_asset('js/chart.js') }}"
         >
         </script>
 

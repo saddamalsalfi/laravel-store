@@ -2,9 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --brand-coral: #F04B3A;
+    --brand-navy: #17253A;
+    --brand-slate: #5E6C80;
+}
+
 @font-face {
-    font-family: "alashab-admin";
-    src: url("../fonts/alashab-admin.woff?jwnnow") format("woff");
+    font-family: "laravel-store-admin";
+    src: url("../fonts/laravel-store-admin.woff?jwnnow") format("woff");
     font-weight: normal;
     font-style: normal;
     font-display: block;
@@ -43,7 +49,7 @@
     [class^="icon-"],
     [class*=" icon-"] {
         /* use !important to prevent issues with browser extensions that change fonts */
-        font-family: "alashab-admin" !important;
+        font-family: "laravel-store-admin" !important;
         font-style: normal;
         font-weight: normal;
         font-variant: normal;

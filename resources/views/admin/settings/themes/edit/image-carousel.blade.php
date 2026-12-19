@@ -123,7 +123,7 @@
                 >
                     <img
                         class="h-[120px] w-[120px] p-2 dark:mix-blend-exclusion dark:invert"
-                        src="{{ alashab_asset('images/empty-placeholders/default.svg') }}"
+                        src="{{ store_asset('images/empty-placeholders/default.svg') }}"
                         alt="@lang('admin::app.settings.themes.edit.slider')"
                     >
 

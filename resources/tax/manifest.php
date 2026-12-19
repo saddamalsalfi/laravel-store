@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop Tax',
+    'name' => 'LaravelStore Tax',
     'version' => core()->version(),
 ];

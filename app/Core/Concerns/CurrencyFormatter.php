@@ -24,7 +24,7 @@ trait CurrencyFormatter
      */
     public function useDefaultCurrencyFormatter(?float $price, Currency $currency): string
     {
-        $formatter = new \NumberFormatter(app()->getLocale(), \NumberFormatter::CURRENCY);
+        $formatter = new \NumberFormatter(app()->getLocale() . '@numbers=latn', \NumberFormatter::CURRENCY);
 
         if ($currency->symbol) {
             /**
@@ -48,7 +48,7 @@ trait CurrencyFormatter
      */
     public function useCustomCurrencyFormatter(?float $price, Currency $currency): string
     {
-        $formatter = new \NumberFormatter(app()->getLocale(), \NumberFormatter::CURRENCY);
+        $formatter = new \NumberFormatter(app()->getLocale() . '@numbers=latn', \NumberFormatter::CURRENCY);
 
         $formatter->setSymbol(\NumberFormatter::CURRENCY_SYMBOL, '');
 
@@ -96,7 +96,7 @@ trait CurrencyFormatter
     {
         $code = $currency instanceof \App\Core\Contracts\Currency ? $currency->code : $currency;
 
-        $formatter = new \NumberFormatter(app()->getLocale().'@currency='.$code, \NumberFormatter::CURRENCY);
+        $formatter = new \NumberFormatter(app()->getLocale().'@numbers=latn;currency='.$code, \NumberFormatter::CURRENCY);
 
         return $formatter->getSymbol(\NumberFormatter::CURRENCY_SYMBOL);
     }

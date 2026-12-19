@@ -1,4 +1,4 @@
-{!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.before') !!}
+{!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.before') !!}
 
 @php
     $currentLocaleCode = app()->getLocale();
@@ -13,612 +13,125 @@
         : ['localeCode' => $currentLocaleCode];
 @endphp
 
-<div class="flex min-h-[78px] w-full justify-between border border-b border-l-0 border-r-0 border-t-0 px-[60px] max-1180:px-8">
-    <!--
-        This section will provide categories for the first, second, and third levels. If
-        additional levels are required, users can customize them according to their needs.
-    -->
-    <!-- Left Nagivation Section -->
-    <div class="flex items-center gap-x-10 max-[1180px]:gap-x-5">
-        {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.logo.before') !!}
+<div class="flex min-h-[78px] w-full items-center justify-between border-b border-gray-100 px-8 md:px-16" dir="rtl">
 
-        <a
-            href="{{ route($homeRouteName, $homeRouteParameters) }}"
-            aria-label="@lang('shop::app.components.layouts.header.desktop.bottom.alashab')"
-        >
-            <img
-                src="{{ core()->getCurrentChannel()->logo_url ?? alashab_asset('images/logo.svg') }}"
-                width="131"
-                height="29"
-                alt="{{ config('app.name') }}"
-            >
+    {{-- Logo (Right in RTL) --}}
+    <div class="flex items-center">
+        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.logo.before') !!}
+        <a href="{{ route($homeRouteName, $homeRouteParameters) }}" aria-label="{{ config('app.name') }}">
+            <img src="{{ core()->getCurrentChannel()->logo_url ?? asset('Laravel-Store-Logo.svg') }}"
+                alt="{{ config('app.name') }}" class="h-14 object-contain">
         </a>
-
-        {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.logo.after') !!}
-
-        {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.category.before') !!}
-
-        <v-desktop-category>
-            <div class="flex items-center gap-5">
-                <span
-                    class="w-20 h-6 rounded shimmer"
-                    role="presentation"
-                ></span>
-
-                <span
-                    class="w-20 h-6 rounded shimmer"
-                    role="presentation"
-                ></span>
-
-                <span
-                    class="w-20 h-6 rounded shimmer"
-                    role="presentation"
-                ></span>
-            </div>
-        </v-desktop-category>
-
-        {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.category.after') !!}
+        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.logo.after') !!}
     </div>
 
-    <!-- Right Nagivation Section -->
-    <div class="flex items-center gap-x-9 max-[1100px]:gap-x-6 max-lg:gap-x-8">
-
-        {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.search_bar.before') !!}
-
-        <!-- Search Bar Container -->
-        <div class="relative w-full">
-            <form
-                action="{{ route('shop.search.index') }}"
-                class="flex max-w-[445px] items-center"
-                role="search"
-            >
-                <label
-                    for="organic-search"
-                    class="sr-only"
-                >
-                    @lang('shop::app.components.layouts.header.desktop.bottom.search')
-                </label>
-
-                <div class="icon-search pointer-events-none absolute top-2.5 flex items-center text-xl ltr:left-3 rtl:right-3"></div>
-
-                <input
-                    type="text"
-                    name="query"
-                    value="{{ request('query') }}"
-                    class="block w-full py-3 text-xs font-medium text-gray-900 transition-all border border-transparent rounded-lg bg-zinc-100 px-11 hover:border-gray-400 focus:border-gray-400"
-                    minlength="{{ core()->getConfigData('catalog.products.search.min_query_length') }}"
-                    maxlength="{{ core()->getConfigData('catalog.products.search.max_query_length') }}"
-                    placeholder="@lang('shop::app.components.layouts.header.desktop.bottom.search-text')"
-                    aria-label="@lang('shop::app.components.layouts.header.desktop.bottom.search-text')"
-                    aria-required="true"
-                    pattern="[^\\]+"
-                    required
-                >
-
-                <button
-                    type="submit"
-                    class="hidden"
-                    aria-label="@lang('shop::app.components.layouts.header.desktop.bottom.submit')"
-                >
-                </button>
-
-                @if (core()->getConfigData('catalog.products.settings.image_search'))
-                    @include('shop::search.images.index')
-                @endif
-            </form>
-        </div>
-
-        {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.search_bar.after') !!}
-
-        <!-- Right Navigation Links -->
-        <div class="mt-1.5 flex gap-x-8 max-[1100px]:gap-x-6 max-lg:gap-x-8">
-
-            {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.compare.before') !!}
-
-            <!-- Compare -->
-            @if(core()->getConfigData('catalog.products.settings.compare_option'))
-                <a
-                    href="{{ route('shop.compare.index') }}"
-                    aria-label="@lang('shop::app.components.layouts.header.desktop.bottom.compare')"
-                >
-                    <span
-                        class="inline-block text-2xl cursor-pointer icon-compare"
-                        role="presentation"
-                    ></span>
-                </a>
+    {{-- Center: Search Bar --}}
+    <div class="flex-1 max-w-[400px] ml-auto mr-8">
+        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.search_bar.before') !!}
+        <form action="{{ route('shop.search.index') }}" class="relative flex items-center" role="search">
+            <label for="organic-search" class="sr-only">بحث</label>
+            <div
+                class="icon-search pointer-events-none absolute top-3 flex items-center text-lg text-gray-400 ltr:left-3 rtl:right-3">
+            </div>
+            <input id="organic-search" type="text" name="query" value="{{ request('query') }}"
+                class="block w-full rounded-full border border-gray-200 bg-gray-50 py-2.5 text-sm text-gray-900 transition-all px-11 hover:border-gray-400 focus:border-[#1a6b3c] focus:outline-none focus:ring-1 focus:ring-[#1a6b3c]"
+                minlength="{{ core()->getConfigData('catalog.products.search.min_query_length') }}"
+                maxlength="{{ core()->getConfigData('catalog.products.search.max_query_length') }}"
+                placeholder="ابحث عن المنتجات..." aria-label="ابحث عن المنتجات..." pattern="[^\\]+" required>
+            <button type="submit" class="hidden" aria-label="بحث"></button>
+            @if (core()->getConfigData('catalog.products.settings.image_search'))
+                @include('shop::search.images.index')
             @endif
+        </form>
+        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.search_bar.after') !!}
+    </div>
 
-            {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.compare.after') !!}
+    {{-- Left: Icons (Cart, Profile, Compare) --}}
+    <div class="flex items-center gap-5 text-gray-600">
 
-            {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.mini_cart.before') !!}
+        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.compare.before') !!}
+        <a href="https://maps.app.goo.gl/6pSfw1731DuiKXqLA?g_st=aw" target="_blank" aria-label="موقع الشركة"
+            class="hover:text-[#1a6b3c] transition-colors">
+            <span class="inline-block text-2xl cursor-pointer icon-location" role="presentation"></span>
+        </a>
 
-            <!-- Mini cart -->
-            @if(core()->getConfigData('sales.checkout.shopping_cart.cart_page'))
-                @include('shop::checkout.cart.mini-cart')
-            @endif
+        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.compare.after') !!}
 
-            {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.mini_cart.after') !!}
+        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.mini_cart.before') !!}
+        @if(core()->getConfigData('sales.checkout.shopping_cart.cart_page'))
+            @include('shop::checkout.cart.mini-cart')
+        @endif
+        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.mini_cart.after') !!}
 
-            {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.profile.before') !!}
-
-            <!-- user profile -->
-            <x-shop::dropdown position="bottom-{{ core()->getCurrentLocale()->direction === 'ltr' ? 'right' : 'left' }}">
-                <x-slot:toggle>
-                    <span
-                        class="inline-block text-2xl cursor-pointer icon-users"
-                        role="button"
-                        aria-label="@lang('shop::app.components.layouts.header.desktop.bottom.profile')"
-                        tabindex="0"
-                    ></span>
+        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.profile.before') !!}
+        <x-shop::dropdown position="bottom-{{ core()->getCurrentLocale()->direction === 'ltr' ? 'right' : 'left' }}">
+            <x-slot:toggle>
+                <span class="inline-block text-2xl cursor-pointer icon-users hover:text-[#1a6b3c] transition-colors"
+                    role="button" aria-label="@lang('shop::app.components.layouts.header.desktop.bottom.profile')"
+                    tabindex="0"></span>
                 </x-slot>
 
-                <!-- Guest Dropdown -->
                 @guest('customer')
                     <x-slot:content>
-                        <div class="grid gap-2.5">
+                        <div class="grid gap-2.5 p-2">
                             <p class="text-xl font-dmserif">
-                                @lang('shop::app.components.layouts.header.desktop.bottom.welcome-guest')
-                            </p>
-
-                            <p class="text-sm">
-                                @lang('shop::app.components.layouts.header.desktop.bottom.dropdown-text')
-                            </p>
+                                @lang('shop::app.components.layouts.header.desktop.bottom.welcome-guest')</p>
+                            <p class="text-sm text-gray-500">
+                                @lang('shop::app.components.layouts.header.desktop.bottom.dropdown-text')</p>
                         </div>
-
-                        <p class="w-full mt-3 border border-zinc-200"></p>
-
-                        {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.customers_action.before') !!}
-
-                        <div class="flex gap-4 mt-6">
-                            {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.sign_in_button.before') !!}
-
-                            <a
-                                href="{{ route('shop.customer.session.create') }}"
-                                class="block m-0 mx-auto text-base text-center primary-button w-max rounded-2xl px-7 max-md:rounded-lg ltr:ml-0 rtl:mr-0"
-                            >
+                        <hr class="my-2 border-gray-100">
+                        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.customers_action.before') !!}
+                        <div class="flex flex-col gap-2 p-2">
+                            <a href="{{ route('shop.customer.session.create') }}"
+                                class="block text-center bg-[#1a6b3c] text-white rounded-xl py-2 px-6 font-medium hover:bg-[#0d4a26] transition-colors">
                                 @lang('shop::app.components.layouts.header.desktop.bottom.sign-in')
                             </a>
-
-                            <a
-                                href="{{ route('shop.customers.register.index') }}"
-                                class="block m-0 mx-auto text-base text-center border-2 secondary-button w-max rounded-2xl px-7 max-md:rounded-lg max-md:py-3 ltr:ml-0 rtl:mr-0"
-                            >
+                            <a href="{{ route('shop.customers.register.index') }}"
+                                class="block text-center border-2 border-gray-200 rounded-xl py-2 px-6 font-medium hover:bg-gray-50 transition-colors">
                                 @lang('shop::app.components.layouts.header.desktop.bottom.sign-up')
                             </a>
-
-                            {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.sign_up_button.after') !!}
                         </div>
-
-                        {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.customers_action.after') !!}
-                    </x-slot>
+                        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.customers_action.after') !!}
+                        </x-slot>
                 @endguest
 
-                <!-- Customers Dropdown -->
-                @auth('customer')
-                    <x-slot:content class="!p-0">
-                        <div class="grid gap-2.5 p-5 pb-0">
-                            <p class="text-xl font-dmserif" v-pre>
-                                @lang('shop::app.components.layouts.header.desktop.bottom.welcome')’
-                                {{ auth()->guard('customer')->user()->first_name }}
-                            </p>
-
-                            <p class="text-sm">
-                                @lang('shop::app.components.layouts.header.desktop.bottom.dropdown-text')
-                            </p>
-                        </div>
-
-                        <p class="w-full mt-3 border border-zinc-200"></p>
-
-                        <div class="mt-2.5 grid gap-1 pb-2.5">
-                            {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.profile_dropdown.links.before') !!}
-
-                            <a
-                                class="px-5 py-2 text-base cursor-pointer hover:bg-gray-100"
-                                href="{{ route('shop.customers.account.profile.index') }}"
-                            >
-                                @lang('shop::app.components.layouts.header.desktop.bottom.profile')
-                            </a>
-
-                            <a
-                                class="px-5 py-2 text-base cursor-pointer hover:bg-gray-100"
-                                href="{{ route('shop.customers.account.orders.index') }}"
-                            >
-                                @lang('shop::app.components.layouts.header.desktop.bottom.orders')
-                            </a>
-
-                            @if (core()->getConfigData('customer.settings.wishlist.wishlist_option'))
-                                <a
-                                    class="px-5 py-2 text-base cursor-pointer hover:bg-gray-100"
-                                    href="{{ route('shop.customers.account.wishlist.index') }}"
-                                >
-                                    @lang('shop::app.components.layouts.header.desktop.bottom.wishlist')
-                                </a>
-                            @endif
-
-                            <!--Customers logout-->
-                            @auth('customer')
-                                <x-shop::form
-                                    method="DELETE"
-                                    action="{{ route('shop.customer.session.destroy') }}"
-                                    id="customerLogout"
-                                />
-
-                                <a
-                                    class="px-5 py-2 text-base cursor-pointer hover:bg-gray-100"
-                                    href="{{ route('shop.customer.session.destroy') }}"
-                                    onclick="event.preventDefault(); document.getElementById('customerLogout').submit();"
-                                >
-                                    @lang('shop::app.components.layouts.header.desktop.bottom.logout')
-                                </a>
-                            @endauth
-
-                            {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.profile_dropdown.links.after') !!}
-                        </div>
-                    </x-slot>
-                @endauth
-            </x-shop::dropdown>
-
-            {!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.profile.after') !!}
-        </div>
+                    @auth('customer')
+                        <x-slot:content class="!p-0">
+                            <div class="grid gap-2.5 p-5 pb-0">
+                                <p class="text-xl font-dmserif" v-pre>
+                                    @lang('shop::app.components.layouts.header.desktop.bottom.welcome')'
+                                    {{ auth()->guard('customer')->user()->first_name }}
+                                </p>
+                                <p class="text-sm text-gray-500">
+                                    @lang('shop::app.components.layouts.header.desktop.bottom.dropdown-text')</p>
+                            </div>
+                            <hr class="mt-3 border-gray-100">
+                            <div class="mt-2 grid gap-1 pb-2">
+                                {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.profile_dropdown.links.before') !!}
+                                <a class="px-5 py-2 text-base cursor-pointer hover:bg-gray-50 rounded-lg mx-1"
+                                    href="{{ route('shop.customers.account.profile.index') }}">@lang('shop::app.components.layouts.header.desktop.bottom.profile')</a>
+                                <a class="px-5 py-2 text-base cursor-pointer hover:bg-gray-50 rounded-lg mx-1"
+                                    href="{{ route('shop.customers.account.orders.index') }}">@lang('shop::app.components.layouts.header.desktop.bottom.orders')</a>
+                                @if (core()->getConfigData('customer.settings.wishlist.wishlist_option'))
+                                    <a class="px-5 py-2 text-base cursor-pointer hover:bg-gray-50 rounded-lg mx-1"
+                                        href="{{ route('shop.customers.account.wishlist.index') }}">@lang('shop::app.components.layouts.header.desktop.bottom.wishlist')</a>
+                                @endif
+                                @auth('customer')
+                                    <x-shop::form method="DELETE" action="{{ route('shop.customer.session.destroy') }}"
+                                        id="customerLogout" />
+                                    <a class="px-5 py-2 text-base cursor-pointer hover:bg-gray-50 rounded-lg mx-1 text-red-600"
+                                        href="{{ route('shop.customer.session.destroy') }}"
+                                        onclick="event.preventDefault(); document.getElementById('customerLogout').submit();">
+                                        @lang('shop::app.components.layouts.header.desktop.bottom.logout')
+                                    </a>
+                                @endauth
+                                {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.profile_dropdown.links.after') !!}
+                            </div>
+                            </x-slot>
+                    @endauth
+        </x-shop::dropdown>
+        {!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.profile.after') !!}
     </div>
 </div>
 
-@pushOnce('scripts')
-    <script
-        type="text/x-template"
-        id="v-desktop-category-template"
-    >
-        <!-- Loading State -->
-        <div
-            class="flex items-center gap-5"
-            v-if="isLoading"
-        >
-            <span
-                class="w-20 h-6 rounded shimmer"
-                role="presentation"
-            ></span>
-
-            <span
-                class="w-20 h-6 rounded shimmer"
-                role="presentation"
-            ></span>
-
-            <span
-                class="w-20 h-6 rounded shimmer"
-                role="presentation"
-            ></span>
-        </div>
-
-        <!-- Default category layout -->
-        <div
-            class="flex items-center"
-            v-else-if="'{{ core()->getConfigData('general.design.categories.category_view') }}' !== 'sidebar'"
-        >
-            <div
-                class="group relative flex h-[77px] items-center border-b-4 border-transparent hover:border-b-4 hover:border-navyBlue"
-                v-for="category in categories"
-            >
-                <span>
-                    <a
-                        :href="category.url"
-                        class="inline-block px-5 uppercase"
-                    >
-                        @{{ category.name }}
-                    </a>
-                </span>
-
-                <div
-                    class="pointer-events-none absolute top-[78px] z-[1] max-h-[580px] w-max max-w-[1260px] translate-y-1 overflow-auto overflow-x-auto border border-b-0 border-l-0 border-r-0 border-t border-[#F3F3F3] bg-white p-9 opacity-0 shadow-[0_6px_6px_1px_rgba(0,0,0,.3)] transition duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-hover:duration-200 group-hover:ease-in ltr:-left-9 rtl:-right-9"
-                    v-if="category.children && category.children.length"
-                >
-                    <div class="flex justify-between gap-x-[70px]">
-                        <div
-                            class="grid w-full min-w-max max-w-[150px] flex-auto grid-cols-[1fr] content-start gap-5"
-                            v-for="pairCategoryChildren in pairCategoryChildren(category)"
-                        >
-                            <template v-for="secondLevelCategory in pairCategoryChildren">
-                                <p class="font-medium text-navyBlue">
-                                    <a :href="secondLevelCategory.url">
-                                        @{{ secondLevelCategory.name }}
-                                    </a>
-                                </p>
-
-                                <ul
-                                    class="grid grid-cols-[1fr] gap-3"
-                                    v-if="secondLevelCategory.children && secondLevelCategory.children.length"
-                                >
-                                    <li
-                                        class="text-sm font-medium text-zinc-500"
-                                        v-for="thirdLevelCategory in secondLevelCategory.children"
-                                    >
-                                        <a :href="thirdLevelCategory.url">
-                                            @{{ thirdLevelCategory.name }}
-                                        </a>
-                                    </li>
-                                </ul>
-                            </template>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Sidebar category layout -->
-        <div v-else>
-            <!-- Categories Navigation -->
-            <div class="flex items-center">
-                <!-- "All" button for opening the category drawer -->
-                <div
-                    class="flex h-[77px] cursor-pointer items-center border-b-4 border-transparent hover:border-b-4 hover:border-navyBlue"
-                    @click="toggleCategoryDrawer"
-                >
-                    <span class="flex items-center gap-1 px-5 uppercase">
-                        <span class="text-xl icon-hamburger"></span>
-
-                        @lang('shop::app.components.layouts.header.desktop.bottom.all')
-                    </span>
-                </div>
-
-                <!-- Show only first 4 categories in main navigation -->
-                <div
-                    class="group relative flex h-[77px] items-center border-b-4 border-transparent hover:border-b-4 hover:border-navyBlue"
-                    v-for="category in categories.slice(0, 4)"
-                >
-                    <span>
-                        <a
-                            :href="category.url"
-                            class="inline-block px-5 uppercase"
-                        >
-                            @{{ category.name }}
-                        </a>
-                    </span>
-
-                    <!-- Dropdown for each category -->
-                    <div
-                        class="pointer-events-none absolute top-[78px] z-[1] max-h-[580px] w-max max-w-[1260px] translate-y-1 overflow-auto overflow-x-auto border border-b-0 border-l-0 border-r-0 border-t border-[#F3F3F3] bg-white p-9 opacity-0 shadow-[0_6px_6px_1px_rgba(0,0,0,.3)] transition duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-hover:duration-200 group-hover:ease-in ltr:-left-9 rtl:-right-9"
-                        v-if="category.children && category.children.length"
-                    >
-                        <div class="flex justify-between gap-x-[70px]">
-                            <div
-                                class="grid w-full min-w-max max-w-[150px] flex-auto grid-cols-[1fr] content-start gap-5"
-                                v-for="pairCategoryChildren in pairCategoryChildren(category)"
-                            >
-                                <template v-for="secondLevelCategory in pairCategoryChildren">
-                                    <p class="font-medium text-navyBlue">
-                                        <a :href="secondLevelCategory.url">
-                                            @{{ secondLevelCategory.name }}
-                                        </a>
-                                    </p>
-
-                                    <ul
-                                        class="grid grid-cols-[1fr] gap-3"
-                                        v-if="secondLevelCategory.children && secondLevelCategory.children.length"
-                                    >
-                                        <li
-                                            class="text-sm font-medium text-zinc-500"
-                                            v-for="thirdLevelCategory in secondLevelCategory.children"
-                                        >
-                                            <a :href="thirdLevelCategory.url">
-                                                @{{ thirdLevelCategory.name }}
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </template>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Alashab Shop Drawer Integration -->
-            <x-shop::drawer
-                position="left"
-                width="420px"
-                ::is-active="isDrawerActive"
-                @toggle="onDrawerToggle"
-                @close="onDrawerClose"
-            >
-                <x-slot:toggle></x-slot>
-
-                <x-slot:header class="border-b border-gray-200">
-                    <div class="flex items-center justify-between w-full">
-                        <p class="text-xl font-semibold tracking-tight text-zinc-900">
-                            @lang('shop::app.components.layouts.header.desktop.bottom.categories')
-                        </p>
-                    </div>
-                </x-slot>
-
-                <x-slot:content class="!px-0">
-                    <!-- Wrapper with transition effects -->
-                    <div class="relative h-full overflow-hidden">
-                        <!-- Sliding container -->
-                        <div
-                            class="flex h-full transition-transform duration-300"
-                            :class="{
-                                'ltr:translate-x-0 rtl:translate-x-0': currentViewLevel !== 'third',
-                                'ltr:-translate-x-full rtl:translate-x-full': currentViewLevel === 'third'
-                            }"
-                        >
-                            <!-- First level view -->
-                            <div class="h-[calc(100vh-88px)] w-full flex-shrink-0 overflow-auto">
-                                <div class="space-y-2 py-4 px-2">
-                                    <div
-                                        v-for="category in categories"
-                                        :key="category.id"
-                                        class="rounded-xl border border-transparent p-1 transition-colors hover:border-zinc-200 hover:bg-zinc-50"
-                                    >
-                                        <div class="group flex items-center justify-between rounded-lg px-4 py-2.5 transition-colors duration-200 cursor-pointer hover:bg-white">
-                                            <a
-                                                :href="category.url"
-                                                class="text-[15px] font-semibold text-zinc-900 group-hover:text-black"
-                                            >
-                                                @{{ category.name }}
-                                            </a>
-                                        </div>
-
-                                        <!-- Second Level Categories -->
-                                        <div v-if="category.children && category.children.length" >
-                                            <div
-                                                v-for="secondLevelCategory in category.children"
-                                                :key="secondLevelCategory.id"
-                                            >
-                                                <div
-                                                    class="group flex items-center justify-between rounded-lg px-4 py-2 text-zinc-700 transition-colors duration-200 cursor-pointer hover:bg-white hover:text-zinc-900"
-                                                    @click="showThirdLevel(secondLevelCategory, category, $event)"
-                                                >
-                                                    <a
-                                                        :href="secondLevelCategory.url"
-                                                        class="text-sm font-medium"
-                                                    >
-                                                        @{{ secondLevelCategory.name }}
-                                                    </a>
-
-                                                    <span
-                                                        v-if="secondLevelCategory.children && secondLevelCategory.children.length"
-                                                        class="icon-arrow-right rtl:icon-arrow-left text-xs text-zinc-500 group-hover:text-zinc-800"
-                                                    ></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Third level view -->
-                            <div
-                                class="flex-shrink-0 w-full h-full"
-                                v-if="currentViewLevel === 'third'"
-                            >
-                                <div class="px-6 py-4 border-b border-gray-200">
-                                    <button
-                                        @click="goBackToMainView"
-                                        class="inline-flex items-center justify-center gap-2 rounded-lg px-2 py-1 text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
-                                        aria-label="Go back"
-                                    >
-                                        <span class="text-lg icon-arrow-left rtl:icon-arrow-right"></span>
-
-                                        <p class="text-base font-medium text-black">
-                                            @lang('shop::app.components.layouts.header.desktop.bottom.back-button')
-                                        </p>
-                                    </button>
-                                </div>
-
-                                <!-- Third Level Content -->
-                                <div class="py-4">
-                                    <div
-                                        v-for="thirdLevelCategory in currentSecondLevelCategory?.children"
-                                        :key="thirdLevelCategory.id"
-                                        class="mb-1 px-2"
-                                    >
-                                        <a
-                                            :href="thirdLevelCategory.url"
-                                            class="block rounded-lg px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors duration-200 hover:bg-zinc-100 hover:text-zinc-900"
-                                        >
-                                            @{{ thirdLevelCategory.name }}
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </x-slot>
-            </x-shop::drawer>
-        </div>
-    </script>
-
-    <script type="module">
-        app.component('v-desktop-category', {
-            template: '#v-desktop-category-template',
-
-            data() {
-                return {
-                    isLoading: true,
-                    categories: [],
-                    categoriesStorageKey: 'categories_{{ app()->getLocale() }}',
-                    isDrawerActive: false,
-                    currentViewLevel: 'main',
-                    currentSecondLevelCategory: null,
-                    currentParentCategory: null
-                }
-            },
-
-            mounted() {
-                this.initCategories();
-            },
-
-            methods: {
-                initCategories() {
-                    try {
-                        const stored = localStorage.getItem(this.categoriesStorageKey);
-
-                        if (stored) {
-                            this.categories = JSON.parse(stored);
-                            this.isLoading = false;
-
-                            return;
-                        }
-
-                    } catch (e) {}
-
-                    this.getCategories();
-                },
-
-                getCategories() {
-                    this.$axios.get("{{ route('shop.api.categories.tree', [], false) }}")
-                        .then(response => {
-                            this.isLoading = false;
-                            this.categories = response.data.data;
-                            localStorage.setItem(this.categoriesStorageKey, JSON.stringify(this.categories));
-                        })
-                        .catch(error => {
-                            console.log(error);
-                        });
-                },
-
-                pairCategoryChildren(category) {
-                    if (! category.children) return [];
-
-                    return category.children.reduce((result, value, index, array) => {
-                        if (index % 2 === 0) {
-                            result.push(array.slice(index, index + 2));
-                        }
-                        return result;
-                    }, []);
-                },
-
-                toggleCategoryDrawer() {
-                    this.isDrawerActive = !this.isDrawerActive;
-                    if (this.isDrawerActive) {
-                        this.currentViewLevel = 'main';
-                    }
-                },
-
-                onDrawerToggle(event) {
-                    this.isDrawerActive = event.isActive;
-                },
-
-                onDrawerClose(event) {
-                    this.isDrawerActive = false;
-                },
-
-                showThirdLevel(secondLevelCategory, parentCategory, event) {
-                    if (secondLevelCategory.children && secondLevelCategory.children.length) {
-                        this.currentSecondLevelCategory = secondLevelCategory;
-                        this.currentParentCategory = parentCategory;
-                        this.currentViewLevel = 'third';
-
-                        if (event) {
-                            event.preventDefault();
-                            event.stopPropagation();
-                        }
-                    }
-                },
-
-                goBackToMainView() {
-                    this.currentViewLevel = 'main';
-                }
-            },
-        });
-    </script>
-@endPushOnce
-{!! view_render_event('alashab.shop.components.layouts.header.desktop.bottom.after') !!}
+{!! view_render_event('laravel-store.shop.components.layouts.header.desktop.bottom.after') !!}

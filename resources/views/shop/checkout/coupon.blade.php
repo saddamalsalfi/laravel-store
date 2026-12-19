@@ -16,7 +16,7 @@
                 @{{ cart.coupon_code ? "@lang('shop::app.checkout.coupon.applied')" : "@lang('shop::app.checkout.coupon.discount')" }}
             </p>
 
-            {!! view_render_event('alashab.shop.checkout.cart.coupon.before') !!}
+            {!! view_render_event('laravel-store.shop.checkout.cart.coupon.before') !!}
 
             <p class="text-base font-medium max-sm:text-sm">
                 <!-- Apply Coupon Form -->
@@ -26,7 +26,7 @@
                 >
                     <!-- Apply coupon form -->
                     <form @submit="handleSubmit($event, applyCoupon)">
-                        {!! view_render_event('alashab.shop.checkout.cart.coupon.coupon_form_controls.before') !!}
+                        {!! view_render_event('laravel-store.shop.checkout.cart.coupon.coupon_form_controls.before') !!}
 
                         <!-- Apply coupon modal -->
                         <x-shop::modal ref="couponModel">
@@ -82,16 +82,17 @@
                                     </div>
 
                                     <x-shop::button
-                                        class="primary-button max-w-none flex-auto rounded-2xl px-11 py-3 max-md:max-w-[153px] max-md:rounded-lg max-md:py-2"
+                                        class="max-w-none flex-auto rounded-2xl px-11 py-3 max-md:max-w-[153px] max-md:rounded-lg max-md:py-2"
                                         :title="trans('shop::app.checkout.coupon.button-title')"
                                         ::loading="isStoring"
                                         ::disabled="isStoring"
+                                        style="background-color: #17253A !important; color: white !important;"
                                     />
                                 </div>
                             </x-slot>
                         </x-shop::modal>
 
-                        {!! view_render_event('alashab.shop.checkout.cart.coupon.coupon_form_controls.after') !!}
+                        {!! view_render_event('laravel-store.shop.checkout.cart.coupon.coupon_form_controls.after') !!}
                     </form>
                 </x-shop::form>
 
@@ -116,7 +117,7 @@
                 </div>
             </p>
 
-            {!! view_render_event('alashab.shop.checkout.cart.coupon.after') !!}
+            {!! view_render_event('laravel-store.shop.checkout.cart.coupon.after') !!}
         </div>
     </script>
 

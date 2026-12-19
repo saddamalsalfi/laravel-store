@@ -15,7 +15,7 @@
 
         @stack('meta')
 
-        @alashabVite(['src/Resources/assets/css/app.css', 'src/Resources/assets/js/app.js'], 'installer')
+        @storeVite(['src/Resources/assets/css/app.css', 'src/Resources/assets/js/app.js'], 'installer')
 
         <link
             href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
@@ -28,8 +28,8 @@
         />
 
         <link
-            type="image/x-icon"
-            href="{{ alashab_asset('images/installer/favicon.ico', 'installer') }}"
+            type="image/svg+xml"
+            href="{{ asset('Laravel-Store-Icon.svg') }}"
             rel="shortcut icon"
             sizes="16x16"
         />
@@ -152,8 +152,8 @@
                     <div class="m-auto grid h-[100vh] max-w-[362px] items-end">
                         <div class="grid gap-4">
                             <img
-                                src="{{ alashab_asset('images/installer/alashab-logo.svg', 'installer') }}"
-                                alt="@lang('installer::app.installer.index.alashab-logo')"
+                                src="{{ asset('Laravel-Store-Logo.svg') }}"
+                                alt="@lang('installer::app.installer.index.logo')"
                             >
 
                             <div class="grid gap-1.5">
@@ -295,10 +295,10 @@
                                 class="bg-white text-blue-600 underline"
                                 href="{{ url('/') }}"
                             >
-                                @lang('installer::app.installer.index.alashab')
+                                @lang('installer::app.installer.index.brand')
                             </a>
 
-                            <span>@lang('installer::app.installer.index.alashab-info')</span>
+                            <span>@lang('installer::app.installer.index.info')</span>
 
                             <a
                                 class="bg-white text-blue-600 underline"
@@ -722,19 +722,19 @@
                     <div class="flex h-[484px] flex-col justify-center gap-4 overflow-y-auto px-7 py-4">
                         <div class="flex flex-col gap-4">
                             <p class="text-lg font-bold text-gray-800">
-                                @lang('installer::app.installer.index.installation-processing.alashab')
+                                @lang('installer::app.installer.index.installation-processing.brand')
                             </p>
 
                             <div class="grid gap-2.5">
                                 <!-- Spinner -->
                                 <img
                                     class="text-navyBlue h-5 w-5 animate-spin"
-                                    src="{{ alashab_asset('images/installer/spinner.svg', 'installer') }}"
+                                    src="{{ store_asset('images/installer/spinner.svg', 'installer') }}"
                                     alt="Loading"
                                 />
 
                                 <p class="text-sm text-gray-600">
-                                    @lang('installer::app.installer.index.installation-processing.alashab-info')
+                                    @lang('installer::app.installer.index.installation-processing.info')
                                 </p>
                             </div>
                         </div>
@@ -771,10 +771,10 @@
                                     <x-installer::form.control-group.control
                                         type="text"
                                         name="app_name"
-                                        ::value="envData.app_name ?? 'Alashab Shop'"
+                                        ::value="envData.app_name ?? 'Laravel Store'"
                                         rules="required"
                                         :label="trans('installer::app.installer.index.environment-configuration.application-name')"
-                                        :placeholder="trans('installer::app.installer.index.environment-configuration.alashab')"
+                                        :placeholder="trans('installer::app.installer.index.environment-configuration.brand')"
                                     />
 
                                     <x-installer::form.control-group.error control-name="app_name" />
@@ -1095,7 +1095,7 @@
                                         rules="required"
                                         value="Admin"
                                         :label="trans('installer::app.installer.index.create-administrator.admin')"
-                                        :placeholder="trans('installer::app.installer.index.create-administrator.alashab')"
+                                        :placeholder="trans('installer::app.installer.index.create-administrator.brand')"
                                     />
 
                                     <x-installer::form.control-group.error control-name="admin" />
@@ -1219,14 +1219,14 @@
                             href="{{ url('/') }}"
                             class="cursor-pointer text-xs font-semibold text-blue-600"
                         >
-                            @lang('installer::app.installer.index.installation-completed.alashab-forums')
+                            @lang('installer::app.installer.index.installation-completed.support-forums')
                         </a>
 
                         <a
                             href="{{ url('/') }}"
                             class="cursor-pointer rounded-md border border-blue-700 bg-white px-3 py-1.5 font-semibold text-blue-600 hover:opacity-90"
                         >
-                            @lang('installer::app.installer.index.installation-completed.explore-alashab-extensions')
+                            @lang('installer::app.installer.index.installation-completed.explore-extensions')
                         </a>
                     </div>
                 </div>
@@ -1302,7 +1302,7 @@
 
                                         this.envData = { ...this.envData, ...params };
                                     } else {
-                                        setErrors({ 'db_connection': ["Alashab Shop currently supports MySQL only."] });
+                                        setErrors({ 'db_connection': ["Laravel Store currently supports MySQL only."] });
                                     }
                                 },
 

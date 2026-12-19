@@ -12,6 +12,6 @@ class ViterNotFound extends \Exception
      */
     public function __construct($namespace)
     {
-        parent::__construct("Viter with `$namespace` namespace not found. Please add `$namespace` namespace in either `config/alashab-vite.php` or `config/bagisto-vite.php`.", 1);
+        parent::__construct("Viter with `$namespace` namespace not found. Please add `$namespace` namespace in `config/laravel-store-vite.php`.", 1);
     }
 }

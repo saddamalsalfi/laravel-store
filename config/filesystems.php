@@ -40,6 +40,7 @@ return [
         'private' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
+            'url' => preg_replace('/\/public\/?$/', '', env('APP_URL', 'http://localhost')).'/private-storage',
             'serve' => true,
             'throw' => false,
         ],

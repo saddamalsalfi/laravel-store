@@ -11,18 +11,18 @@
 	<!-- Page content -->
 	<div class="container mt-8 px-[60px] max-lg:px-8">
 		<div class="grid place-items-center gap-y-5 max-md:gap-y-2.5">
-			{{ view_render_event('alashab.shop.checkout.success.image.before', ['order' => $order]) }}
+			{{ view_render_event('laravel-store.shop.checkout.success.image.before', ['order' => $order]) }}
 
 			<img
 				class="max-md:h-[100px] max-md:w-[100px]"
-				src="{{ alashab_asset('images/thank-you.png') }}"
+				src="{{ store_asset('images/thank-you.png') }}"
 				alt="@lang('shop::app.checkout.success.thanks')"
 				title="@lang('shop::app.checkout.success.thanks')"
                 loading="lazy"
                 decoding="async"
 			>
 
-			{{ view_render_event('alashab.shop.checkout.success.image.after', ['order' => $order]) }}
+			{{ view_render_event('laravel-store.shop.checkout.success.image.after', ['order' => $order]) }}
 
 			<p class="text-xl max-md:text-sm">
 				@if (auth()->guard('customer')->user())
@@ -46,7 +46,7 @@
 				@endif
 			</p>
 
-			{{ view_render_event('alashab.shop.checkout.success.continue-shopping.before', ['order' => $order]) }}
+			{{ view_render_event('laravel-store.shop.checkout.success.continue-shopping.before', ['order' => $order]) }}
 
 			<a href="{{ app()->getLocale() === core()->getDefaultLocaleCodeFromDefaultChannel()
 				? route('shop.home.index')
@@ -56,7 +56,7 @@
 				</div>
 			</a>
 
-			{{ view_render_event('alashab.shop.checkout.success.continue-shopping.after', ['order' => $order]) }}
+			{{ view_render_event('laravel-store.shop.checkout.success.continue-shopping.after', ['order' => $order]) }}
 		</div>
 	</div>
 </x-shop::layouts>

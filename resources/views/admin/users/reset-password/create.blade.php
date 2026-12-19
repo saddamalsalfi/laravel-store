@@ -16,7 +16,7 @@
             @else
                 <img
                     class="w-max" 
-                    src="{{ alashab_asset('images/logo.svg') }}"
+                    src="{{ asset('Laravel-Store-Logo.svg') }}"
                     alt="{{ config('app.name') }}"
                 />
             @endif
@@ -118,8 +118,8 @@
             <!-- Powered By -->
             <div class="text-sm font-normal">
                 @lang('admin::app.users.reset-password.powered-by-description', [
-                    'alashab' => '<a class="text-blue-600 hover:underline" href="'.url('/').'">Alashab Shop</a>',
-                    'webkul' => '<span class="text-blue-600">Alashab Team</span>',
+                    'brand' => '<a class="text-[#F04B3A] hover:underline" href="'.url('/').'">Laravel Store</a>',
+                    'webkul' => '<span class="text-[#17253A] dark:text-white">Laravel Store Team</span>',
                 ])
             </div>
         </div>

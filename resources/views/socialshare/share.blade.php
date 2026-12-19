@@ -8,7 +8,7 @@
     @endphp
 
     <div class="flex items-center gap-3">
-        {!! view_render_event('alashab.shop.products.view.share.before', ['product' => $product]) !!}
+        {!! view_render_event('laravel-store.shop.products.view.share.before', ['product' => $product]) !!}
 
         <!-- For Mobile View -->
         <button
@@ -48,7 +48,7 @@
             </span>
         </button>
 
-        {!! view_render_event('alashab.shop.products.view.share.after', ['product' => $product]) !!}
+        {!! view_render_event('laravel-store.shop.products.view.share.after', ['product' => $product]) !!}
     </div>
 
     @push('scripts')

@@ -27,7 +27,7 @@
             config('responsecache.enabled')
             && $isResponseCacheMiddlwareActive
         )
-            ? '<alashab-response-cache-session-flashes>'
+            ? '<laravel-store-response-cache-session-flashes>'
             : $flashes;
     @endphp
 

@@ -15,30 +15,30 @@
         @lang('shop::app.checkout.cart.index.cart')
     </x-slot>
 
-    {!! view_render_event('alashab.shop.checkout.cart.header.before') !!}
+    {!! view_render_event('laravel-store.shop.checkout.cart.header.before') !!}
 
     <!-- Page Header -->
     <div class="flex flex-wrap">
         <div class="flex w-full justify-between border border-b border-l-0 border-r-0 border-t-0 px-[60px] py-4 max-lg:px-8 max-md:px-4">
             <div class="flex items-center gap-x-14 max-[1180px]:gap-x-9">
-                {!! view_render_event('alashab.shop.checkout.cart.logo.before') !!}
+                {!! view_render_event('laravel-store.shop.checkout.cart.logo.before') !!}
 
                 <a
                     href="{{ app()->getLocale() === core()->getDefaultLocaleCodeFromDefaultChannel()
                         ? route('shop.home.index')
                         : route('localized.shop.home.index', ['localeCode' => app()->getLocale()]) }}"
                     class="flex min-h-[30px]"
-                    aria-label="@lang('shop::app.checkout.cart.index.alashab')"
+                    aria-label="@lang('shop::app.checkout.cart.index.brand')"
                 >
                     <img
-                        src="{{ core()->getCurrentChannel()->logo_url ?? alashab_asset('images/logo.svg') }}"
+                        src="{{ core()->getCurrentChannel()->logo_url ?? asset('Laravel-Store-Logo.svg') }}"
                         alt="{{ config('app.name') }}"
                         width="131"
                         height="29"
                     >
                 </a>
 
-                {!! view_render_event('alashab.shop.checkout.cart.logo.after') !!}
+                {!! view_render_event('laravel-store.shop.checkout.cart.logo.after') !!}
             </div>
 
             @guest('customer')
@@ -47,19 +47,19 @@
         </div>
     </div>
 
-    {!! view_render_event('alashab.shop.checkout.cart.header.after') !!}
+    {!! view_render_event('laravel-store.shop.checkout.cart.header.after') !!}
 
     <div class="flex-auto">
         <div class="container px-[60px] max-lg:px-8 max-md:px-4">
 
-            {!! view_render_event('alashab.shop.checkout.cart.breadcrumbs.before') !!}
+            {!! view_render_event('laravel-store.shop.checkout.cart.breadcrumbs.before') !!}
 
             <!-- Breadcrumbs -->
             @if ((core()->getConfigData('general.general.breadcrumbs.shop')))
                 <x-shop::breadcrumbs name="cart" />
             @endif
 
-            {!! view_render_event('alashab.shop.checkout.cart.breadcrumbs.after') !!}
+            {!! view_render_event('laravel-store.shop.checkout.cart.breadcrumbs.after') !!}
 
             @php
                 $errors = \App\Checkout\Facades\Cart::getErrors();
@@ -79,7 +79,7 @@
     </div>
 
     @if (core()->getConfigData('sales.checkout.shopping_cart.cross_sell'))
-        {!! view_render_event('alashab.shop.checkout.cart.cross_sell_carousel.before') !!}
+        {!! view_render_event('laravel-store.shop.checkout.cart.cross_sell_carousel.before') !!}
 
         <!-- Cross-sell Product Carousal -->
         <x-shop::products.carousel
@@ -88,7 +88,7 @@
         >
         </x-shop::products.carousel>
 
-        {!! view_render_event('alashab.shop.checkout.cart.cross_sell_carousel.after') !!}
+        {!! view_render_event('laravel-store.shop.checkout.cart.cross_sell_carousel.after') !!}
     @endif
 
     @pushOnce('scripts')
@@ -110,7 +110,7 @@
                     >
                         <div class="flex flex-1 flex-col gap-6 max-md:gap-5">
 
-                            {!! view_render_event('alashab.shop.checkout.cart.cart_mass_actions.before') !!}
+                            {!! view_render_event('laravel-store.shop.checkout.cart.cart_mass_actions.before') !!}
 
                             <!-- Cart Mass Action Container -->
                             <div class="flex items-center justify-between border-b border-zinc-200 pb-2.5 max-md:py-2.5">
@@ -166,9 +166,9 @@
                                 </div>
                             </div>
 
-                            {!! view_render_event('alashab.shop.checkout.cart.cart_mass_actions.after') !!}
+                            {!! view_render_event('laravel-store.shop.checkout.cart.cart_mass_actions.after') !!}
 
-                            {!! view_render_event('alashab.shop.checkout.cart.item.listing.before') !!}
+                            {!! view_render_event('laravel-store.shop.checkout.cart.item.listing.before') !!}
 
                             <!-- Cart Item Listing Container -->
                             <div
@@ -195,7 +195,7 @@
                                             ></label>
                                         </div>
 
-                                        {!! view_render_event('alashab.shop.checkout.cart.item_image.before') !!}
+                                        {!! view_render_event('laravel-store.shop.checkout.cart.item_image.before') !!}
 
                                         <!-- Cart Item Image -->
                                         <a :href="item.product_url || `{{ url('/') }}/${item.product_url_key}`">
@@ -210,11 +210,11 @@
                                             />
                                         </a>
 
-                                        {!! view_render_event('alashab.shop.checkout.cart.item_image.after') !!}
+                                        {!! view_render_event('laravel-store.shop.checkout.cart.item_image.after') !!}
 
                                         <!-- Cart Item Options Container -->
                                         <div class="grid place-content-start gap-y-2.5 max-md:gap-y-0">
-                                            {!! view_render_event('alashab.shop.checkout.cart.item_name.before') !!}
+                                            {!! view_render_event('laravel-store.shop.checkout.cart.item_name.before') !!}
 
                                             <a :href="item.product_url || `{{ url('/') }}/${item.product_url_key}`">
                                                 <p class="text-base font-medium max-sm:text-sm">
@@ -222,9 +222,9 @@
                                                 </p>
                                             </a>
 
-                                            {!! view_render_event('alashab.shop.checkout.cart.item_name.after') !!}
+                                            {!! view_render_event('laravel-store.shop.checkout.cart.item_name.after') !!}
 
-                                            {!! view_render_event('alashab.shop.checkout.cart.item_details.before') !!}
+                                            {!! view_render_event('laravel-store.shop.checkout.cart.item_details.before') !!}
 
                                             <!-- Cart Item Options Container -->
                                             <div
@@ -278,9 +278,9 @@
                                                 </div>
                                             </div>
 
-                                            {!! view_render_event('alashab.shop.checkout.cart.item_details.after') !!}
+                                            {!! view_render_event('laravel-store.shop.checkout.cart.item_details.after') !!}
 
-                                            {!! view_render_event('alashab.shop.checkout.cart.formatted_total.before') !!}
+                                            {!! view_render_event('laravel-store.shop.checkout.cart.formatted_total.before') !!}
 
                                             <div class="md:hidden">
                                                 <p class="text-lg font-semibold max-md:text-sm">
@@ -313,9 +313,9 @@
                                                 </span>
                                             </div>
 
-                                            {!! view_render_event('alashab.shop.checkout.cart.formatted_total.after') !!}
+                                            {!! view_render_event('laravel-store.shop.checkout.cart.formatted_total.after') !!}
 
-                                            {!! view_render_event('alashab.shop.checkout.cart.quantity_changer.before') !!}
+                                            {!! view_render_event('laravel-store.shop.checkout.cart.quantity_changer.before') !!}
 
                                             <div class="flex items-center gap-2.5 max-md:mt-2.5">
                                                 <x-shop::quantity-changer
@@ -337,12 +337,12 @@
                                                 </span>
                                             </div>
 
-                                            {!! view_render_event('alashab.shop.checkout.cart.quantity_changer.after') !!}
+                                            {!! view_render_event('laravel-store.shop.checkout.cart.quantity_changer.after') !!}
                                         </div>
                                     </div>
 
                                     <div class="text-right max-md:hidden">
-                                        {!! view_render_event('alashab.shop.checkout.cart.total.before') !!}
+                                        {!! view_render_event('laravel-store.shop.checkout.cart.total.before') !!}
 
                                         <template v-if="displayTax.prices == 'including_tax'">
                                             <p class="text-lg font-semibold">
@@ -368,9 +368,9 @@
                                             </p>
                                         </template>
 
-                                        {!! view_render_event('alashab.shop.checkout.cart.total.after') !!}
+                                        {!! view_render_event('laravel-store.shop.checkout.cart.total.after') !!}
 
-                                        {!! view_render_event('alashab.shop.checkout.cart.remove_button.before') !!}
+                                        {!! view_render_event('laravel-store.shop.checkout.cart.remove_button.before') !!}
 
                                         <!-- Cart Item Remove Button -->
                                         <span
@@ -382,52 +382,54 @@
                                             @lang('shop::app.checkout.cart.index.remove')
                                         </span>
 
-                                        {!! view_render_event('alashab.shop.checkout.cart.remove_button.after') !!}
+                                        {!! view_render_event('laravel-store.shop.checkout.cart.remove_button.after') !!}
                                     </div>
                                 </div>
                             </div>
 
-                            {!! view_render_event('alashab.shop.checkout.cart.item.listing.after') !!}
+                            {!! view_render_event('laravel-store.shop.checkout.cart.item.listing.after') !!}
 
-                            {!! view_render_event('alashab.shop.checkout.cart.controls.before') !!}
+                            {!! view_render_event('laravel-store.shop.checkout.cart.controls.before') !!}
 
                             <!-- Cart Item Actions -->
                             <div class="flex flex-wrap justify-end gap-8 max-md:justify-between max-md:gap-5">
-                                {!! view_render_event('alashab.shop.checkout.cart.continue_shopping.before') !!}
+                                {!! view_render_event('laravel-store.shop.checkout.cart.continue_shopping.before') !!}
 
                                 <a
-                                    class="secondary-button max-h-14 rounded-2xl max-md:rounded-lg max-md:px-6 max-md:py-3 max-md:text-sm max-sm:py-2"
+                                    class="max-h-14 rounded-2xl max-md:rounded-lg max-md:px-6 max-md:py-3 max-md:text-sm max-sm:py-2 border"
                                     href="{{ app()->getLocale() === core()->getDefaultLocaleCodeFromDefaultChannel()
                                         ? route('shop.home.index')
                                         : route('localized.shop.home.index', ['localeCode' => app()->getLocale()]) }}"
+                                    style="color: #17253A; border-color: #17253A;"
                                 >
                                     @lang('shop::app.checkout.cart.index.continue-shopping')
                                 </a>
 
-                                {!! view_render_event('alashab.shop.checkout.cart.continue_shopping.after') !!}
+                                {!! view_render_event('laravel-store.shop.checkout.cart.continue_shopping.after') !!}
 
-                                {!! view_render_event('alashab.shop.checkout.cart.update_cart.before') !!}
+                                {!! view_render_event('laravel-store.shop.checkout.cart.update_cart.before') !!}
 
                                 <x-shop::button
-                                    class="secondary-button max-h-14 rounded-2xl max-md:rounded-lg max-md:px-6 max-md:py-3 max-md:text-sm max-sm:py-2"
+                                    class="max-h-14 rounded-2xl max-md:rounded-lg max-md:px-6 max-md:py-3 max-md:text-sm max-sm:py-2 border"
                                     :title="trans('shop::app.checkout.cart.index.update-cart')"
                                     ::loading="isStoring"
                                     ::disabled="isStoring"
                                     @click="update()"
+                                    style="color: #17253A; border-color: #17253A;"
                                 />
 
-                                {!! view_render_event('alashab.shop.checkout.cart.update_cart.after') !!}
+                                {!! view_render_event('laravel-store.shop.checkout.cart.update_cart.after') !!}
                             </div>
 
-                            {!! view_render_event('alashab.shop.checkout.cart.controls.after') !!}
+                            {!! view_render_event('laravel-store.shop.checkout.cart.controls.after') !!}
                         </div>
 
-                        {!! view_render_event('alashab.shop.checkout.cart.summary.before') !!}
+                        {!! view_render_event('laravel-store.shop.checkout.cart.summary.before') !!}
 
                         <!-- Cart Summary Blade File -->
                         @include('shop::checkout.cart.summary')
 
-                        {!! view_render_event('alashab.shop.checkout.cart.summary.after') !!}
+                        {!! view_render_event('laravel-store.shop.checkout.cart.summary.after') !!}
                     </div>
 
                     <!-- Empty Cart Section -->
@@ -437,7 +439,7 @@
                     >
                         <img
                             class="max-md:h-[100px] max-md:w-[100px]"
-                            src="{{ alashab_asset('images/thank-you.png') }}"
+                            src="{{ store_asset('images/thank-you.png') }}"
                             alt="@lang('shop::app.checkout.cart.index.empty-product')"
                             loading="lazy"
                             decoding="async"

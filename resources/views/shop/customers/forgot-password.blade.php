@@ -16,7 +16,7 @@
     </x-slot>
 
     <div class="container mt-20 max-1180:px-5 max-md:mt-12">
-        {!! view_render_event('alashab.shop.customers.forget_password.logo.before') !!}
+        {!! view_render_event('laravel-store.shop.customers.forget_password.logo.before') !!}
 
         <!-- Company Logo -->
         <div class="flex items-center gap-x-14 max-[1180px]:gap-x-9">
@@ -25,10 +25,10 @@
                     ? route('shop.home.index')
                     : route('localized.shop.home.index', ['localeCode' => app()->getLocale()]) }}"
                 class="m-[0_auto_20px_auto]"
-                aria-label="@lang('shop::app.customers.forgot-password.alashab')"
+                aria-label="@lang('shop::app.customers.forgot-password.brand')"
             >
                 <img
-                    src="{{ core()->getCurrentChannel()->logo_url ?? alashab_asset('images/logo.svg') }}"
+                    src="{{ core()->getCurrentChannel()->logo_url ?? asset('Laravel-Store-Logo.svg') }}"
                     alt="{{ config('app.name') }}"
                     width="131"
                     height="29"
@@ -36,7 +36,7 @@
             </a>
         </div>
 
-        {!! view_render_event('alashab.shop.customers.forget_password.logo.after') !!}
+        {!! view_render_event('laravel-store.shop.customers.forget_password.logo.after') !!}
 
         <!-- Form Container -->
         <div
@@ -50,11 +50,11 @@
                 @lang('shop::app.customers.forgot-password.forgot-password-text')
             </p>
 
-            {!! view_render_event('alashab.shop.customers.forget_password.before') !!}
+            {!! view_render_event('laravel-store.shop.customers.forget_password.before') !!}
 
             <div class="mt-14 rounded max-sm:mt-8">
                 <x-shop::form :action="route('shop.customers.forgot_password.store')">
-                    {!! view_render_event('alashab.shop.customers.forget_password_form_controls.before') !!}
+                    {!! view_render_event('laravel-store.shop.customers.forget_password_form_controls.before') !!}
 
                     <!-- Email -->
                     <x-shop::form.control-group class="max-sm:mb-1.5">
@@ -77,7 +77,7 @@
                         <x-shop::form.control-group.error control-name="email" />
                     </x-shop::form.control-group>
 
-                    {!! view_render_event('alashab.shop.customers.forget_password_form_controls.email.after') !!}
+                    {!! view_render_event('laravel-store.shop.customers.forget_password_form_controls.email.after') !!}
 
                     <!-- Captcha -->
                     @if (core()->getConfigData('customer.captcha.credentials.status'))
@@ -109,12 +109,12 @@
                         </a>
                     </p>
 
-                    {!! view_render_event('alashab.shop.customers.forget_password_form_controls.after') !!}
+                    {!! view_render_event('laravel-store.shop.customers.forget_password_form_controls.after') !!}
 
                 </x-shop::form>
             </div>
 
-            {!! view_render_event('alashab.shop.customers.forget_password.after') !!}
+            {!! view_render_event('laravel-store.shop.customers.forget_password.after') !!}
 
         </div>
 

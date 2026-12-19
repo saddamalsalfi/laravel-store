@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --brand-coral: #F04B3A;
+    --brand-navy: #17253A;
+    --brand-slate: #5E6C80;
+}
+
 @layer components {
 
 	* {
@@ -13,8 +19,8 @@
 	}
 
 	@font-face {
-		font-family: 'alashab-installer';
-		src: url('../fonts/alashab-installer.woff') format('woff');
+		font-family: 'laravel-store-installer';
+		src: url('../fonts/laravel-store-installer.woff') format('woff');
 		font-weight: normal;
 		font-style: normal;
 		font-display: block;
@@ -23,7 +29,7 @@
 	[class^="icon-"],
 	[class*=" icon-"] {
 		/* use !important to prevent issues with browser extensions that change fonts */
-		font-family: 'alashab-installer' !important;
+		font-family: 'laravel-store-installer' !important;
 		font-style: normal;
 		font-weight: normal;
 		font-variant: normal;

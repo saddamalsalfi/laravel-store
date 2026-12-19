@@ -36,7 +36,7 @@
                             />
                         @else
                             <img
-                                src="{{ alashab_asset('images/logo.svg', 'shop') }}"
+                                src="{{ asset('Laravel-Store-Logo.svg') }}"
                                 alt="{{ config('app.name') }}"
                                 width="131"
                                 height="29"

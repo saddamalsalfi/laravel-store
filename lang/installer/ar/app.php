@@ -624,7 +624,7 @@ return [
         'index' => [
             'create-administrator' => [
                 'admin' => 'مدير',
-                'alashab' => 'Alashab Shop',
+                'brand' => 'Laravel Store',
                 'confirm-password' => 'تأكيد كلمة المرور',
                 'email' => 'البريد الإلكتروني',
                 'email-address' => 'admin@example.com',
@@ -639,7 +639,7 @@ return [
                 'application-name' => 'اسم التطبيق',
                 'argentine-peso' => 'البيزو الأرجنتيني (ARS)',
                 'australian-dollar' => 'الدولار الأسترالي (AUD)',
-                'alashab' => 'Alashab Shop',
+                'brand' => 'Laravel Store',
                 'bangladeshi-taka' => 'التاكا البنغلاديشي (BDT)',
                 'bahraini-dinar' => 'دينار بحريني (BHD)',
                 'brazilian-real' => 'الريال البرازيلي (BRL)',
@@ -732,24 +732,24 @@ return [
             ],
 
             'installation-processing' => [
-                'alashab' => 'تثبيت Alashab Shop',
-                'alashab-info' => 'إنشاء جداول قاعدة البيانات، وقد يستغرق ذلك بضع دقائق',
+                'brand' => 'تثبيت Laravel Store',
+                'info' => 'إنشاء جداول قاعدة البيانات، وقد يستغرق ذلك بضع دقائق',
                 'title' => 'التثبيت',
             ],
 
             'installation-completed' => [
                 'admin-panel' => 'لوحة المشرف',
-                'alashab-forums' => 'مركز الدعم',
+                'support-forums' => 'مركز الدعم',
                 'customer-panel' => 'لوحة العميل',
-                'explore-alashab-extensions' => 'استكشاف الإضافات',
+                'explore-extensions' => 'استكشاف الإضافات',
                 'title' => 'اكتمال التثبيت',
-                'title-info' => 'تم تثبيت Alashab Shop بنجاح على نظامك.',
+                'title-info' => 'تم تثبيت Laravel Store بنجاح على نظامك.',
             ],
 
             'ready-for-installation' => [
                 'create-database-table' => 'إنشاء جدول قاعدة البيانات',
                 'install' => 'التثبيت',
-                'install-info' => 'تثبيت Alashab Shop',
+                'install-info' => 'تثبيت Laravel Store',
                 'install-info-button' => 'انقر على الزر أدناه ل',
                 'populate-database-table' => 'ملء جداول قاعدة البيانات',
                 'start-installation' => 'بدء التثبيت',
@@ -760,8 +760,8 @@ return [
                 'locale' => 'اللغة',
                 'main' => 'بداية',
                 'select-locale' => 'اختر اللغة',
-                'title' => 'تثبيت Alashab Shop الخاص بك',
-                'welcome-title' => 'مرحبًا بك في Alashab Shop',
+                'title' => 'تثبيت Laravel Store الخاص بك',
+                'welcome-title' => 'مرحبًا بك في Laravel Store',
             ],
 
             'server-requirements' => [
@@ -789,9 +789,9 @@ return [
 
             'arabic' => 'العربية',
             'back' => 'رجوع',
-            'alashab' => 'Alashab Shop',
-            'alashab-info' => 'منصة تجارة إلكترونية مستقلة من',
-            'alashab-logo' => 'شعار Alashab Shop',
+            'brand' => 'Laravel Store',
+            'info' => 'منصة تجارة إلكترونية مستقلة من',
+            'logo' => 'شعار Laravel Store',
             'bengali' => 'البنغالية',
             'catalan' => 'الكاتالونية',
             'chinese' => 'الصينية',
@@ -803,7 +803,7 @@ return [
             'hebrew' => 'العبرية',
             'hindi' => 'الهندية',
             'indonesian' => 'الإندونيسية',
-            'installation-description' => 'عادة ما تتضمن عملية تثبيت Alashab Shop عدة خطوات. إليك نظرة عامة على عملية التثبيت.',
+            'installation-description' => 'عادة ما تتضمن عملية تثبيت Laravel Store عدة خطوات. إليك نظرة عامة على عملية التثبيت.',
             'installation-info' => 'نحن سعداء برؤيتك هنا!',
             'installation-title' => 'مرحبًا بك في التثبيت',
             'italian' => 'الإيطالية',
@@ -814,10 +814,10 @@ return [
             'russian' => 'الروسية',
             'sinhala' => 'السنهالية',
             'spanish' => 'الإسبانية',
-            'title' => 'مثبت Alashab Shop',
+            'title' => 'مثبت Laravel Store',
             'turkish' => 'التركية',
             'ukrainian' => 'الأوكرانية',
-            'webkul' => 'فريق الأخشاب',
+            'webkul' => 'فريق Laravel Store',
         ],
     ],
 ];

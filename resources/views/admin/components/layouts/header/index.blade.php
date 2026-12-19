@@ -28,7 +28,7 @@
                 />
             @else
                 <img
-                    src="{{ request()->cookie('dark_mode') ? alashab_asset('images/dark-logo.svg') : alashab_asset('images/logo.svg') }}"
+                    src="{{ request()->cookie('dark_mode') ? asset('Laravel-Store-Logo-Dark.svg') : asset('Laravel-Store-Logo.svg') }}"
                     class="h-8 w-auto sm:h-10"
                     id="logo-image"
                     alt="{{ config('app.name') }}"
@@ -155,7 +155,7 @@
             <x-slot:content class="!p-0">
                 <div class="flex items-center gap-1.5 border border-b-gray-300 px-4 py-2 dark:border-gray-800 sm:px-5 sm:py-2.5">
                     <img
-                        src="{{ url('cache/logo/alashab.png') }}"
+                        src="{{ url('cache/logo/laravel-store.png') }}"
                         class="sm:h-6 sm:w-6"
                         width="20"
                         height="20"
@@ -213,7 +213,7 @@
                 />
             @else
                 <img
-                    src="{{ request()->cookie('dark_mode') ? alashab_asset('images/dark-logo.svg') : alashab_asset('images/logo.svg') }}"
+                    src="{{ request()->cookie('dark_mode') ? asset('Laravel-Store-Logo-Dark.svg') : asset('Laravel-Store-Logo.svg') }}"
                     class="h-8 w-auto sm:h-10"
                     id="logo-image"
                     alt="{{ config('app.name') }}"
@@ -314,7 +314,7 @@
                                         :class="{'overflow-hidden rounded border border-dashed border-gray-300 dark:border-gray-800 dark:mix-blend-exclusion dark:invert': ! product.images.length}"
                                     >
                                         <template v-if="! product.images.length">
-                                            <img src="{{ alashab_asset('images/product-placeholders/front.svg') }}" class="h-full w-full object-cover">
+                                            <img src="{{ store_asset('images/product-placeholders/front.svg') }}" class="h-full w-full object-cover">
                                         
                                             <p class="absolute bottom-0.5 w-full text-center text-[4px] font-semibold text-gray-400 sm:bottom-1.5 sm:text-[6px]">
                                                 @lang('admin::app.catalog.products.edit.types.grouped.image-placeholder')
@@ -798,9 +798,9 @@
                 return {
                     isDarkMode: Number("{{ request()->cookie('dark_mode') ?? 0 }}"),
 
-                    logo: "{{ alashab_asset('images/logo.svg') }}",
+                    logo: "{{ asset('Laravel-Store-Logo.svg') }}",
 
-                    dark_logo: "{{ alashab_asset('images/dark-logo.svg') }}",
+                    dark_logo: "{{ asset('Laravel-Store-Logo-Dark.svg') }}",
                 };
             },
 

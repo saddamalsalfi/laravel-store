@@ -1,11 +1,11 @@
-{!! view_render_event('alashab.admin.sales.order.create.types.virtual.before') !!}
+{!! view_render_event('laravel-store.admin.sales.order.create.types.virtual.before') !!}
 
 <v-virtual-product-customizable-options
     :errors="errors"
     :product-options="selectedProductOptions"
 ></v-virtual-product-customizable-options>
 
-{!! view_render_event('alashab.admin.sales.order.create.types.virtual.after') !!}
+{!! view_render_event('laravel-store.admin.sales.order.create.types.virtual.after') !!}
 
 @pushOnce('scripts')
     <script

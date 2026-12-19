@@ -20,13 +20,13 @@
                 </p>
             @endif
 
-            {!! view_render_event('alashab.admin.customers.addresses.edit.before') !!}
+            {!! view_render_event('laravel-store.admin.customers.addresses.edit.before') !!}
 
             <x-admin::form
                 v-slot="{ meta, errors, handleSubmit }"
                 as="div"
             >
-                {!! view_render_event('alashab.admin.customers.addresses.edit.edit_form_controls.before') !!}
+                {!! view_render_event('laravel-store.admin.customers.addresses.edit.edit_form_controls.before') !!}
 
                 <form
                     @submit="handleSubmit($event, update)"
@@ -47,7 +47,7 @@
                         <!-- Drawer Content -->
                         <x-slot:content>
 
-                            {!! view_render_event('alashab.admin.customer.addresses.edit.before') !!}
+                            {!! view_render_event('laravel-store.admin.customer.addresses.edit.before') !!}
 
                             <!-- Company Name -->
                             <x-admin::form.control-group class="w-full">
@@ -329,7 +329,7 @@
 
                             <x-admin::form.control-group.error control-name="default_address" />
 
-                            {!! view_render_event('alashab.admin.customers.edit.after') !!}
+                            {!! view_render_event('laravel-store.admin.customers.edit.after') !!}
 
                             <!-- Modal Submission -->
                             <x-admin::button
@@ -343,11 +343,11 @@
                     </x-admin::drawer>
                 </form>
 
-                {!! view_render_event('alashab.admin.customers.addresses.edit.edit_form_controls.after') !!}
+                {!! view_render_event('laravel-store.admin.customers.addresses.edit.edit_form_controls.after') !!}
 
             </x-admin::form>
 
-            {!! view_render_event('alashab.admin.customers.addresses.edit.after') !!}
+            {!! view_render_event('laravel-store.admin.customers.addresses.edit.after') !!}
         </div>
     </script>
 

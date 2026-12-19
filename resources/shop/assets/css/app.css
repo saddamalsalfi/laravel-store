@@ -2,16 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --brand-coral: #F04B3A;
+    --brand-navy: #17253A;
+    --brand-slate: #5E6C80;
+}
+
 @font-face {
-    font-family: "alashab-shop";
-    src: url("../fonts/alashab-shop.woff") format("woff");
+    font-family: "laravel-store-shop";
+    src: url("../fonts/laravel-store-shop.woff") format("woff");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
 
 img.lazy {
-  visibility: hidden;
+    visibility: hidden;
 }
 
 @layer components {
@@ -34,7 +40,7 @@ img.lazy {
     [class^="icon-"],
     [class*=" icon-"] {
         /* use !important to prevent issues with browser extensions that change fonts */
-        font-family: "alashab-shop" !important;
+        font-family: "laravel-store-shop" !important;
         font-style: normal;
         font-weight: normal;
         font-variant: normal;
@@ -403,22 +409,22 @@ img.lazy {
         @apply text-[12px] text-white font-semibold py-px px-1.5 max-w-max rounded-[35px];
     }
 
-	.label-pending {
-		@apply bg-yellow-500;
-	}
-
-	.label-processing{
-		@apply bg-cyan-600;
+    .label-pending {
+        @apply bg-yellow-500;
     }
 
-	.label-completed,
-    .label-active {
-		@apply bg-green-600;
-	}
+    .label-processing {
+        @apply bg-cyan-600;
+    }
 
-	.label-closed {
-		@apply bg-indigo-600;
-	}
+    .label-completed,
+    .label-active {
+        @apply bg-green-600;
+    }
+
+    .label-closed {
+        @apply bg-indigo-600;
+    }
 
     .label-canceled {
         @apply bg-rose-600;
@@ -429,11 +435,11 @@ img.lazy {
     }
 
     .primary-button {
-        @apply flex gap-x-1.5 items-center place-content-center font-medium rounded-xl text-white bg-navyBlue border border-navyBlue px-8 py-4 max-w-max cursor-pointer transition-all hover:opacity-[0.9];
+        @apply flex gap-x-1.5 items-center place-content-center font-medium rounded-xl text-white bg-primary border border-primary px-8 py-4 max-w-max cursor-pointer transition-all hover:opacity-[0.9];
     }
 
     .secondary-button {
-        @apply flex gap-x-1.5 items-center place-content-center font-medium rounded-xl bg-white text-navyBlue border border-navyBlue px-8 py-4 max-w-max cursor-pointer transition-all hover:bg-[#050e3a0d];
+        @apply flex gap-x-1.5 items-center place-content-center font-medium rounded-xl bg-white text-primary border border-primary px-8 py-4 max-w-max cursor-pointer transition-all hover:bg-[#050e3a0d];
     }
 
     .shimmer {

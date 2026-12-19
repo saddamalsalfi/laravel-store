@@ -41,14 +41,6 @@ class ViewRenderEventManager
 
         Event::dispatch($eventName, $this);
 
-        if (str_starts_with($eventName, 'bagisto.')) {
-            Event::dispatch(str_replace('bagisto.', 'alashab.', $eventName), $this);
-        }
-
-        if (str_starts_with($eventName, 'alashab.')) {
-            Event::dispatch(str_replace('alashab.', 'bagisto.', $eventName), $this);
-        }
-
         return $this;
     }
 

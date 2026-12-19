@@ -24,10 +24,10 @@
         </div>
     </div>
 
-    {!! view_render_event('alashab.admin.cms.pages.list.before') !!}
+    {!! view_render_event('laravel-store.admin.cms.pages.list.before') !!}
 
     <x-admin::datagrid :src="route('admin.cms.index')" />
     
-    {!! view_render_event('alashab.admin.cms.pages.list.after') !!}
+    {!! view_render_event('laravel-store.admin.cms.pages.list.after') !!}
 
 </x-admin::layouts>

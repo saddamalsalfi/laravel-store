@@ -124,7 +124,7 @@
                 <div v-else class="table-responsive grid w-full">
                     <div class="grid justify-center justify-items-center gap-3.5 px-2.5 py-10">
                         <!-- Placeholder Image -->
-                        <img src="{{ alashab_asset('images/empty-placeholders/reviews.svg') }}"
+                        <img src="{{ store_asset('images/empty-placeholders/reviews.svg') }}"
                             class="h-20 w-20 dark:mix-blend-exclusion dark:invert" />
 
                         <div class="flex flex-col items-center">

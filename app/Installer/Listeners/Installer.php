@@ -22,7 +22,7 @@ class Installer
     public function __construct(protected AdminRepository $adminRepository) {}
 
     /**
-    * After Alashab Shop is successfully installed
+    * After Laravel Store is successfully installed
      *
      * @return void
      */

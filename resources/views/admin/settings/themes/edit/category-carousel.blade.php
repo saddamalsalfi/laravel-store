@@ -165,7 +165,7 @@
                 >
                     <img
                         class="h-40 w-40 p-2 dark:mix-blend-exclusion dark:invert"
-                        src="{{ alashab_asset('images/empty-placeholders/default.svg') }}"
+                        src="{{ store_asset('images/empty-placeholders/default.svg') }}"
                         alt="@lang('admin::app.settings.themes.edit.category-carousel')"
                     >
 
@@ -372,12 +372,14 @@
 
             created() {
                 this.locales.forEach((locale) => this.ensureLocale(locale.code));
+
+                if (! this.optionsByLocale[this.activeLocale]) {
+                    this.ensureLocale(this.activeLocale);
+                }
             },
 
             computed: {
                 activeOptions() {
-                    this.ensureLocale(this.activeLocale);
-
                     return this.optionsByLocale[this.activeLocale];
                 },
             },

@@ -12,7 +12,7 @@ class LocalesTableSeeder extends Seeder
     /**
      * Base path for the images.
      */
-    const BASE_PATH = 'packages/Webkul/Installer/src/Resources/assets/images/seeders/locales/';
+    const BASE_PATH = 'resources/installer/assets/images/seeders/locales/';
 
     /**
      * Seed the application's database.

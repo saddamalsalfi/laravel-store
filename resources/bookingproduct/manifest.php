@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop Booking Product',
+    'name' => 'LaravelStore Booking Product',
     'version' => core()->version(),
 ];

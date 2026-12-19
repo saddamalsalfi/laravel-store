@@ -29,12 +29,12 @@
     >
     <meta 
         name="generator" 
-        content="Alashab Shop"
+        content="Laravel Store"
     >
 
     @stack('meta')
 
-    @alashabVite(['src/Resources/assets/css/app.css', 'src/Resources/assets/js/app.js'])
+    @storeVite(['src/Resources/assets/css/app.css', 'src/Resources/assets/js/app.js'])
 
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
@@ -48,15 +48,15 @@
 
     @if ($favicon = core()->getConfigData('general.design.admin_logo.favicon'))
         <link
-            type="image/x-icon"
+            type="image/svg+xml"
             href="{{ Storage::url($favicon) }}"
             rel="shortcut icon"
             sizes="16x16"
         />
     @else
         <link
-            type="image/x-icon"
-            href="{{ alashab_asset('images/favicon.ico') }}"
+            type="image/svg+xml"
+            href="{{ asset('Laravel-Store-Icon.svg') }}"
             rel="shortcut icon"
             sizes="16x16"
         />
@@ -88,30 +88,30 @@
         </script>
     @endif
 
-    {!! view_render_event('alashab.admin.layout.head') !!}
+    {!! view_render_event('laravel-store.admin.layout.head') !!}
 </head>
 
 <body>
-    {!! view_render_event('alashab.admin.layout.body.before') !!}
+    {!! view_render_event('laravel-store.admin.layout.body.before') !!}
 
-    <!-- Built With Alashab Shop -->
+    <!-- Built With Laravel Store -->
     <div id="app">
         <!-- Flash Message Blade Component -->
         <x-admin::flash-group />
 
-        {!! view_render_event('alashab.admin.layout.content.before') !!}
+        {!! view_render_event('laravel-store.admin.layout.content.before') !!}
 
         <!-- Page Content Blade Component -->
         {{ $slot }}
 
-        {!! view_render_event('alashab.admin.layout.content.after') !!}
+        {!! view_render_event('laravel-store.admin.layout.content.after') !!}
     </div>
 
-    {!! view_render_event('alashab.admin.layout.body.after') !!}
+    {!! view_render_event('laravel-store.admin.layout.body.after') !!}
 
     @stack('scripts')
 
-    {!! view_render_event('alashab.admin.layout.vue-app-mount.before') !!}
+    {!! view_render_event('laravel-store.admin.layout.vue-app-mount.before') !!}
 
     <script>
         /**
@@ -125,7 +125,7 @@
         });
     </script>
 
-    {!! view_render_event('alashab.admin.layout.vue-app-mount.after') !!}
+    {!! view_render_event('laravel-store.admin.layout.vue-app-mount.after') !!}
 
     @php($adminCustomJavascript = core()->getConfigData('general.content.custom_scripts.custom_javascript'))
 

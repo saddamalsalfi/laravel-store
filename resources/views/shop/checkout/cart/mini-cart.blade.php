@@ -1,24 +1,18 @@
 <!-- Mini Cart Vue Component -->
 <v-mini-cart>
-    <span
-        class="icon-cart cursor-pointer text-2xl"
-        role="button"
-        aria-label="@lang('shop::app.checkout.cart.mini-cart.shopping-cart')"
-    ></span>
+    <span class="icon-cart cursor-pointer text-2xl" role="button"
+        aria-label="@lang('shop::app.checkout.cart.mini-cart.shopping-cart')"></span>
 </v-mini-cart>
 
 @pushOnce('scripts')
-    <script
-        type="text/x-template"
-        id="v-mini-cart-template"
-    >
-        {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.before') !!}
+<script type="text/x-template" id="v-mini-cart-template">
+        {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.before') !!}
 
         @if (core()->getConfigData('sales.checkout.mini_cart.display_mini_cart'))
             <x-shop::drawer>
                 <!-- Drawer Toggler -->
                 <x-slot:toggle>
-                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.toggle.before') !!}
+                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.toggle.before') !!}
 
                     <span class="relative">
                         <span
@@ -31,14 +25,16 @@
 
                         @if (core()->getConfigData('sales.checkout.my_cart.summary') == 'display_item_quantity')
                             <span
-                                class="absolute -top-4 rounded-[44px] bg-navyBlue px-2 py-1.5 text-xs font-semibold leading-[9px] text-white ltr:left-5 rtl:right-5 max-md:ltr:left-4 max-md:rtl:right-4"
+                                class="absolute -top-4 rounded-[44px] px-2 py-1.5 text-xs font-semibold leading-[9px] text-white ltr:left-5 rtl:right-5 max-md:ltr:left-4 max-md:rtl:right-4"
+                                style="background-color: #17253A !important;"
                                 v-if="cart?.items_qty"
                             >
                                 @{{ cart.items_qty }}
                             </span>
                         @else
                             <span
-                                class="absolute -top-4 rounded-[44px] bg-navyBlue px-2 py-1.5 text-xs font-semibold leading-[9px] text-white ltr:left-5 rtl:right-5 max-md:px-2 max-md:py-1.5 max-md:ltr:left-4 max-md:rtl:right-4"
+                                class="absolute -top-4 rounded-[44px] px-2 py-1.5 text-xs font-semibold leading-[9px] text-white ltr:left-5 rtl:right-5 max-md:px-2 max-md:py-1.5 max-md:ltr:left-4 max-md:rtl:right-4"
+                                style="background-color: #17253A !important;"
                                 v-if="cart?.items_count"
                             >
                                 @{{ cart.items_count }}
@@ -46,12 +42,12 @@
                         @endif
                     </span>
 
-                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.toggle.after') !!}
+                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.toggle.after') !!}
                 </x-slot>
 
                 <!-- Drawer Header -->
                 <x-slot:header>
-                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.header.before') !!}
+                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.header.before') !!}
 
                     <div class="flex items-center justify-between">
                         <p class="text-2xl font-medium max-md:text-xl max-sm:text-xl">
@@ -63,12 +59,12 @@
                         {{ core()->getConfigData('sales.checkout.mini_cart.offer_info')}}
                     </p>
 
-                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.header.after') !!}
+                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.header.after') !!}
                 </x-slot>
 
                 <!-- Drawer Content -->
                 <x-slot:content>
-                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.before') !!}
+                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.before') !!}
 
                     <!-- Cart Item Listing -->
                     <div
@@ -80,7 +76,7 @@
                             v-for="item in cart?.items"
                         >
                             <!-- Cart Item Image -->
-                            {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.image.before') !!}
+                            {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.image.before') !!}
 
                             <div class="">
                                 <a :href="item.product_url || `{{ url('/') }}/${item.product_url_key}`">
@@ -91,13 +87,13 @@
                                 </a>
                             </div>
 
-                            {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.image.after') !!}
+                            {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.image.after') !!}
 
                         <!-- Cart Item Information -->
                         <div class="grid flex-1 place-content-start justify-stretch gap-y-2.5">
                             <div class="flex justify-between gap-2 max-md:gap-0 max-sm:flex-wrap">
 
-                                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.name.before') !!}
+                                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.name.before') !!}
 
                                     <a
                                     class="max-w-4/5 max-md:w-full"
@@ -108,9 +104,9 @@
                                         </p>
                                     </a>
 
-                                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.name.after') !!}
+                                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.name.after') !!}
 
-                                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.price.before') !!}
+                                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.price.before') !!}
 
                                     <template v-if="displayTax.prices == 'including_tax'">
                                         <p class="text-lg max-md:font-semibold max-sm:text-sm">
@@ -136,7 +132,7 @@
                                         </p>
                                     </template>
 
-                                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.price.after') !!}
+                                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.price.after') !!}
                                 </div>
 
                                 <!-- Cart Item Options Container -->
@@ -145,7 +141,7 @@
                                     v-if="item.options.length"
                                 >
 
-                                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.product_details.before') !!}
+                                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.product_details.before') !!}
 
                                     <!-- Details Toggler -->
                                     <div class="">
@@ -193,11 +189,11 @@
                                         </template>
                                     </div>
 
-                                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.product_details.after') !!}
+                                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.product_details.after') !!}
                                 </div>
 
                                 <div class="flex flex-wrap items-center gap-5 max-md:gap-2.5">
-                                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.quantity_changer.before') !!}
+                                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.quantity_changer.before') !!}
 
                                 <!-- Cart Item Quantity Changer -->
                                 <x-shop::quantity-changer
@@ -208,9 +204,9 @@
                                     @change="updateItem($event, item)"
                                 />
 
-                                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.quantity_changer.after') !!}
+                                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.quantity_changer.after') !!}
 
-                                {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.remove_button.before') !!}
+                                {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.remove_button.before') !!}
 
                                 <!-- Cart Item Remove Button -->
                                 <button
@@ -221,7 +217,7 @@
                                     @lang('shop::app.checkout.cart.mini-cart.remove')
                                 </button>
 
-                                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.remove_button.after') !!}
+                                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.remove_button.after') !!}
                                 </div>
                             </div>
                         </div>
@@ -235,7 +231,7 @@
                         <div class="b-0 grid place-items-center gap-y-5 max-md:gap-y-0">
                             <img
                                 class="max-md:h-[100px] max-md:w-[100px]"
-                                src="{{ alashab_asset('images/thank-you.png') }}"
+                                src="{{ store_asset('images/thank-you.png') }}"
                                 loading="lazy"
                                 decoding="async"
                             >
@@ -249,7 +245,7 @@
                         </div>
                     </div>
 
-                    {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.content.after') !!}
+                    {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.content.after') !!}
                 </x-slot>
 
             <!-- Drawer Footer -->
@@ -262,7 +258,7 @@
                         class="my-8 flex items-center justify-between border-b border-zinc-200 px-6 pb-2 max-md:my-0 max-md:border-t max-md:px-5 max-md:py-2"
                         :class="{'!justify-end': isLoading}"
                     >
-                        {!! view_render_event('alashab.shop.checkout.mini-cart.subtotal.before') !!}
+                        {!! view_render_event('laravel-store.shop.checkout.mini-cart.subtotal.before') !!}
 
                         <template v-if="! isLoading">
                             <p class="text-sm font-medium text-zinc-500">
@@ -320,39 +316,40 @@
                             </svg>
                         </template>
 
-                            {!! view_render_event('alashab.shop.checkout.mini-cart.subtotal.after') !!}
+                            {!! view_render_event('laravel-store.shop.checkout.mini-cart.subtotal.after') !!}
                         </div>
 
-                        {!! view_render_event('alashab.shop.checkout.mini-cart.action.before') !!}
+                        {!! view_render_event('laravel-store.shop.checkout.mini-cart.action.before') !!}
 
                         <!-- Cart Action Container -->
                         <div class="grid gap-2.5 px-6 max-md:px-4 max-sm:gap-1.5">
-                            {!! view_render_event('alashab.shop.checkout.mini-cart.continue_to_checkout.before') !!}
+                            {!! view_render_event('laravel-store.shop.checkout.mini-cart.continue_to_checkout.before') !!}
 
                         <a
                             href="{{ route('shop.checkout.onepage.index') }}"
-                            class="mx-auto block w-full cursor-pointer rounded-2xl bg-navyBlue px-11 py-4 text-center text-base font-medium text-white max-md:rounded-lg max-md:px-5 max-md:py-2"
+                            class="mx-auto block w-full cursor-pointer rounded-2xl px-11 py-4 text-center text-base font-medium text-white max-md:rounded-lg max-md:px-5 max-md:py-2"
+                            style="background-color: #17253A !important;"
                         >
                             @lang('shop::app.checkout.cart.mini-cart.continue-to-checkout')
                         </a>
 
-                            {!! view_render_event('alashab.shop.checkout.mini-cart.continue_to_checkout.after') !!}
+                            {!! view_render_event('laravel-store.shop.checkout.mini-cart.continue_to_checkout.after') !!}
 
                             <div class="block cursor-pointer text-center text-base font-medium max-md:py-1.5">
-                                <a href="{{ route('shop.checkout.cart.index') }}">
+                                <a href="{{ route('shop.checkout.cart.index') }}" style="color: #17253A !important;">
                                     @lang('shop::app.checkout.cart.mini-cart.view-cart')
                                 </a>
                             </div>
                         </div>
 
-                        {!! view_render_event('alashab.shop.checkout.mini-cart.action.after') !!}
+                        {!! view_render_event('laravel-store.shop.checkout.mini-cart.action.after') !!}
                     </div>
                 </x-slot>
             </x-shop::drawer>
 
         @else
             <a href="{{ route('shop.checkout.onepage.index') }}">
-                {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.toggle.before') !!}
+                {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.toggle.before') !!}
 
                     <span class="relative">
                         <span
@@ -363,87 +360,88 @@
                         ></span>
 
                         <span
-                            class="absolute -top-4 rounded-[44px] bg-navyBlue px-2 py-1.5 text-xs font-semibold leading-[9px] text-white ltr:left-5 rtl:right-5 max-md:px-2 max-md:py-1.5 max-md:ltr:left-4 max-md:rtl:right-4"
+                            class="absolute -top-4 rounded-[44px] px-2 py-1.5 text-xs font-semibold leading-[9px] text-white ltr:left-5 rtl:right-5 max-md:px-2 max-md:py-1.5 max-md:ltr:left-4 max-md:rtl:right-4"
                             v-if="cart?.items_qty"
+                            style="background-color: #17253A !important;"
                         >
                             @{{ cart.items_qty }}
                         </span>
                     </span>
 
-                {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.toggle.after') !!}
+                {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.toggle.after') !!}
             </a>
         @endif
 
-        {!! view_render_event('alashab.shop.checkout.mini-cart.drawer.after') !!}
+        {!! view_render_event('laravel-store.shop.checkout.mini-cart.drawer.after') !!}
     </script>
 
-    <script type="module">
-        app.component("v-mini-cart", {
-            template: '#v-mini-cart-template',
+<script type="module">
+    app.component("v-mini-cart", {
+        template: '#v-mini-cart-template',
 
-            data() {
-                return  {
-                    cart: null,
+        data() {
+            return {
+                cart: null,
 
-                    isLoading:false,
+                isLoading: false,
 
-                    displayTax: {
-                        prices: "{{ core()->getConfigData('sales.taxes.shopping_cart.display_prices') }}",
-                        subtotal: "{{ core()->getConfigData('sales.taxes.shopping_cart.display_subtotal') }}",
-                    },
-                }
+                displayTax: {
+                    prices: "{{ core()->getConfigData('sales.taxes.shopping_cart.display_prices') }}",
+                    subtotal: "{{ core()->getConfigData('sales.taxes.shopping_cart.display_subtotal') }}",
+                },
+            }
+        },
+
+        mounted() {
+            if (!this.cart) {
+                this.getCart();
+            }
+
+            /**
+             * Action.
+             */
+            this.$emitter.on('update-mini-cart', (cart) => {
+                this.cart = cart;
+            });
+        },
+
+        methods: {
+            getCart() {
+                this.$axios.get("{{ route('shop.api.checkout.cart.index', [], false) }}")
+                    .then(response => {
+                        this.cart = response.data.data;
+                    })
+                    .catch(error => { });
             },
 
-            mounted() {
-                if (!this.cart) {
-                    this.getCart();
-                }
+            updateItem(quantity, item) {
+                this.isLoading = true;
 
-                /**
-                 * Action.
-                 */
-                this.$emitter.on('update-mini-cart', (cart) => {
-                    this.cart = cart;
-                });
-            },
+                let qty = {};
 
-            methods: {
-                getCart() {
-                    this.$axios.get("{{ route('shop.api.checkout.cart.index', [], false) }}")
-                        .then(response => {
+                qty[item.id] = quantity;
+
+                this.$axios.put("{{ route('shop.api.checkout.cart.update', [], false) }}", { qty })
+                    .then(response => {
+                        if (response.data.message) {
                             this.cart = response.data.data;
+                        } else {
+                            this.$emitter.emit('add-flash', { type: 'warning', message: response.data.data.message });
+                        }
+
+                        this.isLoading = false;
+                    }).catch(error => this.isLoading = false);
+            },
+
+            removeItem(itemId) {
+                this.$emitter.emit('open-confirm-modal', {
+                    agree: () => {
+                        this.isLoading = true;
+
+                        this.$axios.post("{{ route('shop.api.checkout.cart.destroy', [], false) }}", {
+                            '_method': 'DELETE',
+                            'cart_item_id': itemId,
                         })
-                        .catch(error => {});
-                },
-
-                updateItem(quantity, item) {
-                    this.isLoading = true;
-
-                    let qty = {};
-
-                    qty[item.id] = quantity;
-
-                    this.$axios.put("{{ route('shop.api.checkout.cart.update', [], false) }}", { qty })
-                        .then(response => {
-                            if (response.data.message) {
-                                this.cart = response.data.data;
-                            } else {
-                                this.$emitter.emit('add-flash', { type: 'warning', message: response.data.data.message });
-                            }
-
-                            this.isLoading = false;
-                        }).catch(error => this.isLoading = false);
-                },
-
-                removeItem(itemId) {
-                    this.$emitter.emit('open-confirm-modal', {
-                        agree: () => {
-                            this.isLoading = true;
-
-                            this.$axios.post("{{ route('shop.api.checkout.cart.destroy', [], false) }}", {
-                                '_method': 'DELETE',
-                                'cart_item_id': itemId,
-                            })
                             .then(response => {
                                 this.cart = response.data.data;
 
@@ -456,10 +454,10 @@
 
                                 this.isLoading = false;
                             });
-                        }
-                    });
-                },
+                    }
+                });
             },
-        });
-    </script>
+        },
+    });
+</script>
 @endpushOnce

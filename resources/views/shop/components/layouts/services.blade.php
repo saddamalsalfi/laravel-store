@@ -1,62 +1,58 @@
-{!! view_render_event('alashab.shop.layout.features.before') !!}
+{!! view_render_event('laravel-store.shop.layout.features.before') !!}
 
-<!--
-    The ThemeCustomizationRepository repository is injected directly here because there is no way
-    to retrieve it from the view composer, as this is an anonymous component.
--->
-@inject('themeCustomizationRepository', 'App\Theme\Repositories\ThemeCustomizationRepository')
+<style>
+    @keyframes marquee-scroll {
+        0% {
+            transform: translateX(0);
+        }
 
-@php
-    $channel = core()->getCurrentChannel();
+        100% {
+            transform: translateX(-50%);
+        }
+    }
 
-    $customization = $themeCustomizationRepository->findOneWhere([
-        'type'       => 'services_content',
-        'status'     => 1,
-        'theme_code' => $channel->theme,
-        'channel_id' => $channel->id,
-    ]); 
-@endphp
+    .marquee-inner {
+        display: flex;
+        width: max-content;
+        animation: marquee-scroll 30s linear infinite;
+    }
 
-<!-- Features -->
-@if ($customization)
-    @php
-        $rawOptions = $customization->options ?? [];
+    .marquee-inner:hover {
+        animation-play-state: paused;
+    }
+</style>
 
-        $services = is_array($rawOptions)
-            ? ($rawOptions['services'] ?? $rawOptions)
-            : [];
-
-        $services = is_array($services) ? $services : [];
-    @endphp
-
-    <div
-        class="container mt-20 max-lg:px-8 max-md:mt-10 max-md:px-4"
-        v-pre
-    >
-        <div class="max-md:max-y-6 flex justify-center gap-6 max-lg:flex-wrap max-md:grid max-md:grid-cols-2 max-md:gap-x-2.5 max-md:text-center">
-            @foreach ($services as $service)
-                <div class="flex items-center gap-5 bg-white max-md:grid max-md:gap-2.5 max-sm:gap-1 max-sm:px-2">
-                    <span
-                        class="{{ $service['service_icon'] }} flex items-center justify-center w-[60px] h-[60px] bg-white border border-black rounded-full text-4xl text-navyBlue p-2.5 max-md:m-auto max-md:w-16 max-md:h-16 max-sm:w-10 max-sm:h-10 max-sm:text-2xl"
-                        role="presentation"
-                    >
-                    </span>
-
-                    <div class="max-lg:grid max-lg:justify-center">
-                        <!-- Service Title -->
-                        <p class="font-dmserif text-base font-medium max-md:text-xl max-sm:text-sm">
-                            {{ $service['title'] }}
-                        </p>
-
-                        <!-- Service Description -->
-                        <p class="mt-2.5 max-w-[217px] text-sm font-medium text-zinc-500 max-md:mt-0 max-md:text-base max-sm:text-xs">
-                            {{ $service['description'] }}
-                        </p>
-                    </div>
-                </div>
-            @endforeach
+{{-- ══════════════════════════════════════════
+PAYMENT BANNER — "ادفع بالطريقة اللي تناسبك"
+══════════════════════════════════════════ --}}
+<div class="max-w-[1400px] mx-auto px-6 md:px-16 mt-12" dir="rtl">
+    <div class="py-20 md:py-24 px-8 flex flex-col items-center shadow-xl mx-6 md:mx-12"
+        style="background-color: #17253A; border-radius: 24px; gap: 1rem; padding-top: 2rem; padding-bottom: 2rem; margin: 0 2.5rem;  ">
+        <h2 class="text-white text-3xl md:text-4xl font-black text-center m-0"
+            style="font-family: 'Tajawal', 'Cairo', sans-serif; font-weight: 900;">
+            ادفع بالطريقة اللي تناسبك
+        </h2>
+        <div class="flex items-center justify-center" style="display: flex; gap: 1rem; align-items: center;">
+            {{-- Image 3 --}}
+            <div
+                class="w-12 h-12 md:w-14 md:h-14 bg-white rounded-full flex items-center justify-center shadow-md overflow-hidden p-1.5">
+                <img src="/storage/mada.png" alt="Payment 3" class="w-full h-full object-contain"
+                    onerror="this.style.display='none'">
+            </div>
+            {{-- Image 2 --}}
+            <div
+                class="w-12 h-12 md:w-14 md:h-14 bg-white rounded-full flex items-center justify-center shadow-md overflow-hidden p-1.5">
+                <img src="/storage/visa.png" alt="Payment 2" class="w-full h-full object-contain"
+                    onerror="this.style.display='none'">
+            </div>
+            {{-- Image 1 --}}
+            <div
+                class="w-12 h-12 md:w-14 md:h-14 bg-white rounded-full flex items-center justify-center shadow-md overflow-hidden p-1.5">
+                <img src="/storage/mastercard.png" alt="Payment 1" class="w-full h-full object-contain"
+                    onerror="this.style.display='none'">
+            </div>
         </div>
     </div>
-@endif
+</div>
 
-{!! view_render_event('alashab.shop.layout.features.after') !!}
+{!! view_render_event('laravel-store.shop.layout.features.after') !!}

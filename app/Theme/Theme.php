@@ -103,24 +103,14 @@ class Theme
     }
 
     /**
-     * Set bagisto vite.
+     * Set store vite.
      *
      * @return \Illuminate\Foundation\Vite
      */
-    public function setBagistoVite(array $entryPoints)
+    public function setStoreVite(array $entryPoints)
     {
         return Vite::useHotFile($this->vite['hot_file'])
             ->useBuildDirectory($this->vite['build_directory'])
             ->withEntryPoints($entryPoints);
-    }
-
-    /**
-     * Set alashab vite.
-     *
-     * @return \Illuminate\Foundation\Vite
-     */
-    public function setAlashabVite(array $entryPoints)
-    {
-        return $this->setBagistoVite($entryPoints);
     }
 }

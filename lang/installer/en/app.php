@@ -624,7 +624,7 @@ return [
         'index' => [
             'create-administrator' => [
                 'admin' => 'Admin',
-                'alashab' => 'Alashab Shop',
+                'brand' => 'Laravel Store',
                 'confirm-password' => 'Confirm Password',
                 'email' => 'Email',
                 'email-address' => 'admin@example.com',
@@ -639,7 +639,7 @@ return [
                 'application-name' => 'Application Name',
                 'argentine-peso' => 'Argentine Peso (ARS)',
                 'australian-dollar' => 'Australian Dollar (AUD)',
-                'alashab' => 'Alashab Shop',
+                'brand' => 'Laravel Store',
                 'bangladeshi-taka' => 'Bangladeshi Taka (BDT)',
                 'bahraini-dinar' => 'Bahraini Dinar (BHD)',
                 'brazilian-real' => 'Brazilian Real (BRL)',
@@ -732,24 +732,24 @@ return [
             ],
 
             'installation-processing' => [
-                'alashab' => 'Installing Alashab Shop',
-                'alashab-info' => 'Creating the database tables, this can take a few moments',
+                'brand' => 'Installing Laravel Store',
+                'info' => 'Creating the database tables, this can take a few moments',
                 'title' => 'Installation',
             ],
 
             'installation-completed' => [
                 'admin-panel' => 'Admin Panel',
-                'alashab-forums' => 'Support Center',
+                'support-forums' => 'Support Center',
                 'customer-panel' => 'Customer Panel',
-                'explore-alashab-extensions' => 'Explore Extensions',
+                'explore-extensions' => 'Explore Extensions',
                 'title' => 'Installation Completed',
-                'title-info' => 'Alashab Shop is successfully installed on your system.',
+                'title-info' => 'Laravel Store is successfully installed on your system.',
             ],
 
             'ready-for-installation' => [
                 'create-database-table' => 'Create the database table',
                 'install' => 'Installation',
-                'install-info' => 'Alashab Shop Installation',
+                'install-info' => 'Laravel Store Installation',
                 'install-info-button' => 'Click the button below to',
                 'populate-database-table' => 'Populate the database tables',
                 'start-installation' => 'Start Installation',
@@ -760,8 +760,8 @@ return [
                 'locale' => 'Locale',
                 'main' => 'Start',
                 'select-locale' => 'Select Locale',
-                'title' => 'Your Alashab Shop install',
-                'welcome-title' => 'Welcome to Alashab Shop',
+                'title' => 'Your Laravel Store install',
+                'welcome-title' => 'Welcome to Laravel Store',
             ],
 
             'server-requirements' => [
@@ -789,9 +789,9 @@ return [
 
             'arabic' => 'Arabic',
             'back' => 'Back',
-            'alashab' => 'Alashab Shop',
-            'alashab-info' => 'an independent eCommerce platform by',
-            'alashab-logo' => 'Alashab Shop Logo',
+            'brand' => 'Laravel Store',
+            'info' => 'an independent eCommerce platform by',
+            'logo' => 'Laravel Store Logo',
             'bengali' => 'Bengali',
             'catalan' => 'Catalan',
             'chinese' => 'Chinese',
@@ -803,7 +803,7 @@ return [
             'hebrew' => 'Hebrew',
             'hindi' => 'Hindi',
             'indonesian' => 'Indonesian',
-            'installation-description' => 'Alashab Shop installation typically involves several steps. Here\'s a general outline of the installation process for Alashab Shop.',
+            'installation-description' => 'Laravel Store installation typically involves several steps. Here\'s a general outline of the installation process for Laravel Store.',
             'installation-info' => 'We are happy to see you here!',
             'installation-title' => 'Welcome to Installation',
             'italian' => 'Italian',
@@ -814,10 +814,10 @@ return [
             'russian' => 'Russian',
             'sinhala' => 'Sinhala',
             'spanish' => 'Spanish',
-            'title' => 'Alashab Shop Installer',
+            'title' => 'Laravel Store Installer',
             'turkish' => 'Turkish',
             'ukrainian' => 'Ukrainian',
-            'webkul' => 'Alashab Team',
+            'webkul' => 'Laravel Store Team',
         ],
     ],
 ];

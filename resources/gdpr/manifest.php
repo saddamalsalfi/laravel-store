@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop GDPR',
+    'name' => 'LaravelStore GDPR',
     'version' => core()->version(),
 ];

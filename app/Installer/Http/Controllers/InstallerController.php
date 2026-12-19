@@ -188,10 +188,9 @@ class InstallerController extends Controller
 
         $filePath = storage_path('installed');
 
-        File::put($filePath, 'Your Alashab Shop App is Successfully Installed');
+        File::put($filePath, 'Your Laravel Store App is Successfully Installed');
 
-        Event::dispatch('alashab.installed');
-        Event::dispatch('bagisto.installed');
+        Event::dispatch('laravel-store.installed');
 
         return $filePath;
     }

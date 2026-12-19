@@ -4,11 +4,11 @@
         $bookingProduct = $product->booking_products()->first();
     @endphp
     
-    {!! view_render_event('alashab.shop.products.view.booking.before', ['product' => $product]) !!}
+    {!! view_render_event('laravel-store.shop.products.view.booking.before', ['product' => $product]) !!}
 
     <v-booking-information></v-booking-information>
 
-    {!! view_render_event('alashab.shop.products.view.booking.before', ['product' => $product]) !!}
+    {!! view_render_event('laravel-store.shop.products.view.booking.before', ['product' => $product]) !!}
 
     @pushOnce('scripts')
         <script

@@ -11,7 +11,7 @@
                 @php
                     $logoUrl = core()->getConfigData('general.design.admin_logo.logo_image') 
                                 ? Storage::url(core()->getConfigData('general.design.admin_logo.logo_image')) 
-                                : alashab_asset('images/logo.svg');
+                                : asset('Laravel-Store-Logo.svg');
                 @endphp
 
                 <img
@@ -63,7 +63,7 @@
             </div>
 
             <div class="w-full">
-                <img src="{{ alashab_asset('images/error.svg') }}" />
+                <img src="{{ store_asset('images/error.svg') }}" />
             </div>
         </div>
 	</div>

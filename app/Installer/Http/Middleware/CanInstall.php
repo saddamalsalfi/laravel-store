@@ -50,8 +50,7 @@ class CanInstall
         if (app(DatabaseManager::class)->isInstalled()) {
             touch(storage_path('installed'));
 
-            Event::dispatch('alashab.installed');
-            Event::dispatch('bagisto.installed');
+            Event::dispatch('laravel-store.installed');
 
             return true;
         }

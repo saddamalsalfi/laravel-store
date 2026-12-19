@@ -19,10 +19,10 @@
         </div>
     </div>
 
-    {!! view_render_event('alashab.admin.catalog.families.list.before') !!}
+    {!! view_render_event('laravel-store.admin.catalog.families.list.before') !!}
 
     <x-admin::datagrid :src="route('admin.catalog.families.index')" />
 
-    {!! view_render_event('alashab.admin.catalog.families.list.after') !!}
+    {!! view_render_event('laravel-store.admin.catalog.families.list.after') !!}
 
 </x-admin::layouts>

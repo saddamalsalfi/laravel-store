@@ -1,38 +1,38 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "laravel-store/laravel-store",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Laravel Store, an open-source e-commerce application built on Laravel.",
     "keywords": [
         "laravel",
         "framework"
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.4",
         "astrotomic/laravel-translatable": "^11.16",
         "barryvdh/laravel-dompdf": "^3.1",
         "diglactic/laravel-breadcrumbs": "^10.0",
         "elasticsearch/elasticsearch": "^9.3",
-        "enshrined/svg-sanitize": "^0.22.0",
-        "intervention/image": "2.7",
-        "kalnoy/nestedset": "^6.0",
+        "enshrined/svg-sanitize": "^1.1",
+        "intervention/image": "^2.7",
+        "kalnoy/nestedset": "^7.0",
         "khaled.alshamaa/ar-php": "^7.0",
-        "konekt/concord": "^1.17",
-        "laravel/framework": "^12.0",
+        "konekt/concord": "^1.18",
+        "laravel/framework": "^13.0",
         "laravel/sanctum": "^4.3",
         "laravel/socialite": "^5.24",
-        "laravel/tinker": "^2.10.1",
+        "laravel/tinker": "^3.0",
         "laravel/ui": "^4.6",
-        "litespeed/lscache-laravel": "^1.3",
+        "litespeed/lscache-laravel": "^2.0",
         "maatwebsite/excel": "^3.1",
         "mpdf/mpdf": "^8.2",
-        "openai-php/laravel": "^0.18.0",
+        "openai-php/laravel": "^0.22",
         "paypal/paypal-checkout-sdk": "^1.0",
         "predis/predis": "^3.4",
-        "prettus/l5-repository": "^3.0",
+        "prettus/l5-repository": "^4.0",
         "pusher/pusher-php-server": "^7.2",
-        "shetabit/visitor": "*",
+        "shetabit/visitor": "^4.5",
         "spatie/laravel-responsecache": "^8.2",
         "spatie/laravel-sitemap": "^7.4",
         "stevebauman/purify": "^6.3"
@@ -107,6 +107,9 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "platform": {
+            "php": "8.4.0"
         }
     },
     "minimum-stability": "stable",

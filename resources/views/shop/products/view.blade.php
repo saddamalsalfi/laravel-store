@@ -53,7 +53,7 @@
         {{ trim($product->meta_title) != "" ? $product->meta_title : $product->name }}
     </x-slot>
 
-    {!! view_render_event('alashab.shop.products.view.before', ['product' => $product]) !!}
+    {!! view_render_event('laravel-store.shop.products.view.before', ['product' => $product]) !!}
 
     <!-- Breadcrumbs -->
     @if ((core()->getConfigData('general.general.breadcrumbs.shop')))
@@ -78,7 +78,7 @@
                 ref="productTabs"
             >
                 <!-- Description Tab -->
-                {!! view_render_event('alashab.shop.products.view.description.before', ['product' => $product]) !!}
+                {!! view_render_event('laravel-store.shop.products.view.description.before', ['product' => $product]) !!}
 
                 <x-shop::tabs.item
                     id="descritpion-tab"
@@ -93,7 +93,7 @@
                     </div>
                 </x-shop::tabs.item>
 
-                {!! view_render_event('alashab.shop.products.view.description.after', ['product' => $product]) !!}
+                {!! view_render_event('laravel-store.shop.products.view.description.after', ['product' => $product]) !!}
 
                 <!-- Additional Information Tab -->
                 @if(count($attributeData))
@@ -261,7 +261,7 @@
 
     <v-product-associations />
 
-    {!! view_render_event('alashab.shop.products.view.after', ['product' => $product]) !!}
+    {!! view_render_event('laravel-store.shop.products.view.after', ['product' => $product]) !!}
 
     @pushOnce('scripts')
         <script
@@ -295,7 +295,7 @@
 
                             <!-- Details -->
                             <div class="relative max-w-[620px] rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm max-1180:w-full max-1180:max-w-full max-1180:px-5 max-sm:rounded-xl max-sm:px-4 max-sm:py-5 lg:sticky lg:top-24">
-                                {!! view_render_event('alashab.shop.products.name.before', ['product' => $product]) !!}
+                                {!! view_render_event('laravel-store.shop.products.name.before', ['product' => $product]) !!}
 
                                 <div class="flex justify-between gap-4">
                                     <h1 class="text-3xl font-semibold break-words leading-tight text-zinc-900 max-sm:text-xl" v-pre>
@@ -315,7 +315,7 @@
                                     @endif
                                 </div>
 
-                                {!! view_render_event('alashab.shop.products.name.after', ['product' => $product]) !!}
+                                {!! view_render_event('laravel-store.shop.products.name.after', ['product' => $product]) !!}
 
                                 <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-600">
                                     <span class="inline-flex items-center rounded-md bg-zinc-100 px-2.5 py-1 font-medium">
@@ -328,7 +328,7 @@
                                 </div>
 
                                 <!-- Rating -->
-                                {!! view_render_event('alashab.shop.products.rating.before', ['product' => $product]) !!}
+                                {!! view_render_event('laravel-store.shop.products.rating.before', ['product' => $product]) !!}
 
                                 @if ($totalRatings = $reviewHelper->getTotalFeedback($product))
                                     <!-- Scroll To Reviews Section and Activate Reviews Tab -->
@@ -347,10 +347,10 @@
                                     </div>
                                 @endif
 
-                                {!! view_render_event('alashab.shop.products.rating.after', ['product' => $product]) !!}
+                                {!! view_render_event('laravel-store.shop.products.rating.after', ['product' => $product]) !!}
 
                                 <!-- Pricing -->
-                                {!! view_render_event('alashab.shop.products.price.before', ['product' => $product]) !!}
+                                {!! view_render_event('laravel-store.shop.products.price.before', ['product' => $product]) !!}
 
                                 <p class="mt-5 flex items-center gap-2.5 text-3xl font-bold text-zinc-900 max-sm:mt-3 max-sm:text-2xl">
                                     {!! $product->getTypeInstance()->getPriceHtml() !!}
@@ -372,9 +372,9 @@
                                     </div>
                                 @endif
 
-                                {!! view_render_event('alashab.shop.products.price.after', ['product' => $product]) !!}
+                                {!! view_render_event('laravel-store.shop.products.price.after', ['product' => $product]) !!}
 
-                                {!! view_render_event('alashab.shop.products.short_description.before', ['product' => $product]) !!}
+                                {!! view_render_event('laravel-store.shop.products.short_description.before', ['product' => $product]) !!}
 
                                 <p class="mt-5 rounded-xl bg-zinc-50 p-4 text-base leading-7 text-zinc-700 max-sm:mt-2 max-sm:text-sm">
                                     {!! $product->short_description !!}
@@ -386,7 +386,7 @@
                                     <div class="rounded-lg border border-zinc-200 bg-white px-3 py-2 text-center font-medium">استرجاع سهل</div>
                                 </div>
 
-                                {!! view_render_event('alashab.shop.products.short_description.after', ['product' => $product]) !!}
+                                {!! view_render_event('laravel-store.shop.products.short_description.after', ['product' => $product]) !!}
 
                                 @include('shop::products.view.types.simple')
 
@@ -403,7 +403,7 @@
                                 <!-- Product Actions and Quantity Box -->
                                 <div class="mt-7 flex max-w-full gap-4 max-sm:mt-4">
 
-                                    {!! view_render_event('alashab.shop.products.view.quantity.before', ['product' => $product]) !!}
+                                    {!! view_render_event('laravel-store.shop.products.view.quantity.before', ['product' => $product]) !!}
 
                                     @if ($product->getTypeInstance()->showQuantityBox())
                                         <x-shop::quantity-changer
@@ -413,11 +413,11 @@
                                         />
                                     @endif
 
-                                    {!! view_render_event('alashab.shop.products.view.quantity.after', ['product' => $product]) !!}
+                                    {!! view_render_event('laravel-store.shop.products.view.quantity.after', ['product' => $product]) !!}
 
                                     @if (core()->getConfigData('sales.checkout.shopping_cart.cart_page'))
                                         <!-- Add To Cart Button -->
-                                        {!! view_render_event('alashab.shop.products.view.add_to_cart.before', ['product' => $product]) !!}
+                                        {!! view_render_event('laravel-store.shop.products.view.add_to_cart.before', ['product' => $product]) !!}
 
                                         <x-shop::button
                                             type="submit"
@@ -431,13 +431,13 @@
                                             @click="is_buy_now=0;"
                                         />
 
-                                        {!! view_render_event('alashab.shop.products.view.add_to_cart.after', ['product' => $product]) !!}
+                                        {!! view_render_event('laravel-store.shop.products.view.add_to_cart.after', ['product' => $product]) !!}
                                     @endif
                                 </div>
 
                                 <!-- Buy Now Button -->
                                 @if (core()->getConfigData('sales.checkout.shopping_cart.cart_page'))
-                                    {!! view_render_event('alashab.shop.products.view.buy_now.before', ['product' => $product]) !!}
+                                    {!! view_render_event('laravel-store.shop.products.view.buy_now.before', ['product' => $product]) !!}
 
                                     @if (core()->getConfigData('catalog.products.storefront.buy_now_button_display'))
                                         <x-shop::button
@@ -452,14 +452,14 @@
                                         />
                                     @endif
 
-                                    {!! view_render_event('alashab.shop.products.view.buy_now.after', ['product' => $product]) !!}
+                                    {!! view_render_event('laravel-store.shop.products.view.buy_now.after', ['product' => $product]) !!}
                                 @endif
 
-                                {!! view_render_event('alashab.shop.products.view.additional_actions.before', ['product' => $product]) !!}
+                                {!! view_render_event('laravel-store.shop.products.view.additional_actions.before', ['product' => $product]) !!}
 
                                 <!-- Share Buttons -->
                                 <div class="mt-6 flex items-center gap-5 border-t border-zinc-200 pt-4 max-md:mt-4 max-md:flex-wrap max-sm:justify-center max-sm:gap-3">
-                                    {!! view_render_event('alashab.shop.products.view.compare.before', ['product' => $product]) !!}
+                                    {!! view_render_event('laravel-store.shop.products.view.compare.before', ['product' => $product]) !!}
 
                                     <div
                                         class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-zinc-200 px-3 py-2 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50 max-sm:gap-1.5 max-sm:text-base"
@@ -477,10 +477,10 @@
                                         @endif
                                     </div>
 
-                                    {!! view_render_event('alashab.shop.products.view.compare.after', ['product' => $product]) !!}
+                                    {!! view_render_event('laravel-store.shop.products.view.compare.after', ['product' => $product]) !!}
                                 </div>
 
-                                {!! view_render_event('alashab.shop.products.view.additional_actions.after', ['product' => $product]) !!}
+                                {!! view_render_event('laravel-store.shop.products.view.additional_actions.after', ['product' => $product]) !!}
                             </div>
                         </div>
                     </div>

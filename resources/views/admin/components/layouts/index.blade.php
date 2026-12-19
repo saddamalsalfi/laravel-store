@@ -7,7 +7,7 @@
 >
 
 <head>
-    {!! view_render_event('alashab.admin.layout.head.before') !!}
+    {!! view_render_event('laravel-store.admin.layout.head.before') !!}
 
     <title>{{ $title ?? '' }}</title>
 
@@ -35,12 +35,12 @@
     >
     <meta 
         name="generator" 
-        content="Alashab Shop"
+        content="Laravel Store"
     >
 
     @stack('meta')
 
-    @alashabVite(['src/Resources/assets/css/app.css', 'src/Resources/assets/js/app.js'])
+    @storeVite(['src/Resources/assets/css/app.css', 'src/Resources/assets/js/app.js'])
 
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
@@ -55,20 +55,20 @@
     <link
         rel="preload"
         as="image"
-        href="{{ url('cache/logo/alashab.png') }}"
+        href="{{ url('cache/logo/laravel-store.png') }}"
     >
 
     @if ($favicon = core()->getConfigData('general.design.admin_logo.favicon'))
         <link
-            type="image/x-icon"
+            type="image/svg+xml"
             href="{{ Storage::url($favicon) }}"
             rel="shortcut icon"
             sizes="16x16"
         >
     @else
         <link
-            type="image/x-icon"
-            href="{{ alashab_asset('images/favicon.ico') }}"
+            type="image/svg+xml"
+            href="{{ asset('Laravel-Store-Icon.svg') }}"
             rel="shortcut icon"
             sizes="16x16"
         />
@@ -102,13 +102,13 @@
         </script>
     @endif
 
-    {!! view_render_event('alashab.admin.layout.head.after') !!}
+    {!! view_render_event('laravel-store.admin.layout.head.after') !!}
 </head>
 
 <body class="h-full dark:bg-gray-950">
-    {!! view_render_event('alashab.admin.layout.body.before') !!}
+    {!! view_render_event('laravel-store.admin.layout.body.before') !!}
 
-    <!-- Built With Alashab Shop -->
+    <!-- Built With Laravel Store -->
     <div
         id="app"
         class="h-full"
@@ -119,7 +119,7 @@
         <!-- Confirm Modal Blade Component -->
         <x-admin::modal.confirm />
 
-        {!! view_render_event('alashab.admin.layout.content.before') !!}
+        {!! view_render_event('laravel-store.admin.layout.content.before') !!}
 
         <!-- Page Header Blade Component -->
         <x-admin::layouts.header />
@@ -199,14 +199,14 @@
             </div>
         </div>
 
-        {!! view_render_event('alashab.admin.layout.content.after') !!}
+        {!! view_render_event('laravel-store.admin.layout.content.after') !!}
     </div>
 
-    {!! view_render_event('alashab.admin.layout.body.after') !!}
+    {!! view_render_event('laravel-store.admin.layout.body.after') !!}
 
     @stack('scripts')
 
-    {!! view_render_event('alashab.admin.layout.vue-app-mount.before') !!}
+    {!! view_render_event('laravel-store.admin.layout.vue-app-mount.before') !!}
 
     <script>
         /**
@@ -220,7 +220,7 @@
         });
     </script>
 
-    {!! view_render_event('alashab.admin.layout.vue-app-mount.after') !!}
+    {!! view_render_event('laravel-store.admin.layout.vue-app-mount.after') !!}
 </body>
 
 </html>

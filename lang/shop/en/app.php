@@ -5,10 +5,10 @@ return [
         'forgot-password' => [
             'already-sent' => 'Already Password Reset Mail Sent.',
             'back' => 'Back to sign In ?',
-            'alashab' => 'Alashab Shop',
+            'brand' => 'Laravel Store',
             'email' => 'Email',
             'email-not-exist' => 'We cannot find a user with that email address.',
-            'footer' => '© Copyright 2010 - :current_year, Alashab Shop. All rights reserved.',
+            'footer' => '© Copyright 2010 - :current_year, Laravel Store. All rights reserved.',
             'forgot-password-text' => 'If you forgot your password, recover it by entering your email address.',
             'page-title' => 'Forgot your password ?',
             'reset-link-sent' => 'We have e-mailed your reset password link.',
@@ -19,21 +19,21 @@ return [
 
         'reset-password' => [
             'back-link-title' => 'Back to Sign In',
-            'alashab' => 'Alashab Shop',
+            'brand' => 'Laravel Store',
             'confirm-password' => 'Confirm Password',
             'email' => 'Registered Email',
-            'footer' => '© Copyright 2010 - :current_year, Alashab Shop. All rights reserved.',
+            'footer' => '© Copyright 2010 - :current_year, Laravel Store. All rights reserved.',
             'password' => 'Password',
             'submit-btn-title' => 'Reset Password',
             'title' => 'Reset Password',
         ],
 
         'login-form' => [
-            'alashab' => 'Alashab Shop',
+            'brand' => 'Laravel Store',
             'button-title' => 'Sign In',
             'create-your-account' => 'Create your account',
             'email' => 'Email',
-            'footer' => '© Copyright 2010 - :current_year, Alashab Shop. All rights reserved.',
+            'footer' => '© Copyright 2010 - :current_year, Laravel Store. All rights reserved.',
             'forgot-pass' => 'Forgot Password?',
             'form-login-text' => 'If you have an account, sign in with your email address.',
             'invalid-credentials' => 'Please check your credentials and try again.',
@@ -48,13 +48,13 @@ return [
 
         'signup-form' => [
             'account-exists' => 'Already have an account ?',
-            'alashab' => 'Alashab Shop',
+            'brand' => 'Laravel Store',
             'button-title' => 'Register',
             'click-here' => 'Click Here',
             'confirm-pass' => 'Confirm Password',
             'email' => 'Email',
             'first-name' => 'First Name',
-            'footer' => '© Copyright 2010 - :current_year, Alashab Shop. All rights reserved.',
+            'footer' => '© Copyright 2010 - :current_year, Laravel Store. All rights reserved.',
             'form-signup-text' => 'If you are new to our store, we glad to have you as member.',
             'last-name' => 'Last Name',
             'page-title' => 'Become User',
@@ -490,7 +490,7 @@ return [
                     'bottom' => [
                         'all' => 'All',
                         'back-button' => 'Back to Main Menu',
-                        'alashab' => 'Alashab Shop',
+                        'brand' => 'Laravel Store',
                         'categories' => 'Categories',
                         'compare' => 'Compare',
                         'dropdown-text' => 'Manage Cart, Orders & Wishlist',
@@ -511,7 +511,7 @@ return [
                 'mobile' => [
                     'account' => 'Account',
                     'back-button' => 'Back to Main Menu',
-                    'alashab' => 'Alashab Shop',
+                    'brand' => 'Laravel Store',
                     'compare' => 'Compare',
                     'currencies' => 'Currencies',
                     'dropdown-text' => 'Manage Cart, Orders & Wishlist',
@@ -942,7 +942,7 @@ return [
             'suspended-account-message' => 'Your account has been suspended.',
 
             'index' => [
-                'alashab' => 'Alashab Shop',
+                'brand' => 'Laravel Store',
                 'cart' => 'Cart',
                 'continue-shopping' => 'Continue Shopping',
                 'empty-product' => 'You don’t have a product in your cart.',
@@ -1039,7 +1039,7 @@ return [
             ],
 
             'index' => [
-                'alashab' => 'Alashab Shop',
+                'brand' => 'Laravel Store',
                 'checkout' => 'Checkout',
                 'home' => 'Home',
             ],

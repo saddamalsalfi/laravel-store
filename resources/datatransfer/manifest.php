@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop Data Transfer',
+    'name' => 'LaravelStore Data Transfer',
     'version' => core()->version(),
 ];

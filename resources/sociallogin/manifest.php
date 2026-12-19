@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop Social Login',
+    'name' => 'LaravelStore Social Login',
     'version' => core()->version(),
 ];

@@ -30,7 +30,7 @@
             </h2>
         </div>
 
-        {!! view_render_event('alashab.shop.customers.account.downloadable_products.list.before') !!}
+        {!! view_render_event('laravel-store.shop.customers.account.downloadable_products.list.before') !!}
 
         <!-- For Desktop View -->
         <div class="max-md:hidden">
@@ -104,7 +104,7 @@
             </x-shop::datagrid>
         </div>
 
-        {!! view_render_event('alashab.shop.customers.account.downloadable_products.list.after') !!}
+        {!! view_render_event('laravel-store.shop.customers.account.downloadable_products.list.after') !!}
 
     </div>
 </x-shop::layouts.account>

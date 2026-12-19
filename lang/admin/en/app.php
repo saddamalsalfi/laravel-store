@@ -6,7 +6,7 @@ return [
             'email' => 'Email Address',
             'forget-password-link' => 'Forget Password ?',
             'password' => 'Password',
-            'powered-by-description' => 'Powered by :alashab, an open-source project by :webkul.',
+            'powered-by-description' => 'Powered by :brand, an open-source project by :webkul.',
             'submit-btn' => 'Sign In',
             'title' => 'Sign In',
         ],
@@ -16,7 +16,7 @@ return [
                 'email' => 'Registered Email',
                 'email-not-exist' => 'Email Not Exists',
                 'page-title' => 'Forget Password',
-                'powered-by-description' => 'Powered by :alashab, an open-source project by :webkul.',
+                'powered-by-description' => 'Powered by :brand, an open-source project by :webkul.',
                 'reset-link-sent' => 'Reset Password link sent',
                 'sign-in-link' => 'Back to Sign In ?',
                 'submit-btn' => 'Reset',
@@ -29,7 +29,7 @@ return [
             'confirm-password' => 'Confirm Password',
             'email' => 'Registered Email',
             'password' => 'Password',
-            'powered-by-description' => 'Powered by :alashab, an open-source project by :webkul.',
+            'powered-by-description' => 'Powered by :brand, an open-source project by :webkul.',
             'submit-btn' => 'Reset Password',
             'title' => 'Reset Password',
         ],
@@ -4727,7 +4727,7 @@ return [
             ],
 
             'powered-by' => [
-                'description' => 'Powered by :alashab, an open-source project by :webkul.',
+                'description' => 'Powered by :brand, an open-source project by :webkul.',
             ],
         ],
 
@@ -5037,7 +5037,7 @@ return [
     ],
 
     'footer' => [
-        'copy-right' => 'Powered by <a href="/" target="_blank">Alashab Shop</a>',
+        'copy-right' => 'Powered by <a href="/" target="_blank">Laravel Store</a>',
     ],
 
     'emails' => [

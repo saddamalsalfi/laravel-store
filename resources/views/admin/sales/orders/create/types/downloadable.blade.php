@@ -1,11 +1,11 @@
-{!! view_render_event('alashab.admin.sales.order.create.types.grouped.before') !!}
+{!! view_render_event('laravel-store.admin.sales.order.create.types.grouped.before') !!}
 
 <v-product-downloadable-options
     :errors="errors"
     :product-options="selectedProductOptions"
 ></v-product-downloadable-options>
 
-{!! view_render_event('alashab.admin.sales.order.create.types.grouped.after') !!}
+{!! view_render_event('laravel-store.admin.sales.order.create.types.grouped.after') !!}
 
 @pushOnce('scripts')
     <script

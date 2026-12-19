@@ -1,9 +1,9 @@
 @if (App\Product\Helpers\ProductType::hasVariants($product->type))
-    {!! view_render_event('alashab.shop.products.view.configurable-options.before', ['product' => $product]) !!}
+    {!! view_render_event('laravel-store.shop.products.view.configurable-options.before', ['product' => $product]) !!}
 
     <v-product-configurable-options :errors="errors"></v-product-configurable-options>
 
-    {!! view_render_event('alashab.shop.products.view.configurable-options.after', ['product' => $product]) !!}
+    {!! view_render_event('laravel-store.shop.products.view.configurable-options.after', ['product' => $product]) !!}
 
     @push('scripts')
         <script type="text/x-template" id="v-product-configurable-options-template">

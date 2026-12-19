@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop Attributes',
+    'name' => 'LaravelStore Attributes',
     'version' => core()->version(),
 ];

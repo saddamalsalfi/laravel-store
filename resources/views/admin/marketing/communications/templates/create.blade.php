@@ -3,12 +3,12 @@
         @lang('admin::app.marketing.communications.templates.create.title')
     </x-slot>
 
-    {!! view_render_event('alashab.admin.marketing.communications.templates.create.before') !!}
+    {!! view_render_event('laravel-store.admin.marketing.communications.templates.create.before') !!}
 
     <!-- Input Form -->
     <x-admin::form :action="route('admin.marketing.communications.email_templates.store')">
 
-        {!! view_render_event('alashab.admin.marketing.communications.templates.create.create_form_controls.before') !!}
+        {!! view_render_event('laravel-store.admin.marketing.communications.templates.create.create_form_controls.before') !!}
 
         <div class="flex items-center justify-between">
             <p class="text-xl font-bold text-gray-800 dark:text-white">
@@ -39,7 +39,7 @@
             <!-- Left sub-component -->
             <div class="flex flex-1 flex-col gap-2 max-xl:flex-auto">
 
-                {!! view_render_event('alashab.admin.marketing.communications.templates.create.card.content.before') !!}
+                {!! view_render_event('laravel-store.admin.marketing.communications.templates.create.card.content.before') !!}
 
                 <!--Content -->
                 <div class="box-shadow rounded bg-white p-4 dark:bg-gray-900">
@@ -66,7 +66,7 @@
                     </div>
                 </div>
 
-                {!! view_render_event('alashab.admin.marketing.communications.templates.create.card.content.after') !!}
+                {!! view_render_event('laravel-store.admin.marketing.communications.templates.create.card.content.after') !!}
 
             </div>
 
@@ -75,7 +75,7 @@
                 <!-- General -->
                 <div class="box-shadow rounded bg-white dark:bg-gray-900">
 
-                    {!! view_render_event('alashab.admin.marketing.communications.templates.create.card.accordion.general.before') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.communications.templates.create.card.accordion.general.before') !!}
 
                     <x-admin::accordion>
                         <x-slot:header>
@@ -139,16 +139,16 @@
                         </x-slot>
                     </x-admin::accordion>
 
-                    {!! view_render_event('alashab.admin.marketing.communications.templates.create.card.accordion.general.after') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.communications.templates.create.card.accordion.general.after') !!}
 
                 </div>
             </div>
         </div>
 
-        {!! view_render_event('alashab.admin.marketing.communications.templates.create.create_form_controls.after') !!}
+        {!! view_render_event('laravel-store.admin.marketing.communications.templates.create.create_form_controls.after') !!}
 
     </x-admin::form>
 
-    {!! view_render_event('alashab.admin.marketing.communications.templates.create.after') !!}
+    {!! view_render_event('laravel-store.admin.marketing.communications.templates.create.after') !!}
 
 </x-admin::layouts>

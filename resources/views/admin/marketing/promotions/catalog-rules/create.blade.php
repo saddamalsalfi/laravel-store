@@ -3,14 +3,14 @@
         @lang('admin::app.marketing.promotions.catalog-rules.create.title')
     </x-slot>
 
-    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.before') !!}
+    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.before') !!}
 
     <x-admin::form
         :action="route('admin.marketing.promotions.catalog_rules.store')"
         enctype="multipart/form-data"
     >
 
-        {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.create_form_controls.before') !!}
+        {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.create_form_controls.before') !!}
 
         <div class="mt-3 flex items-center justify-between gap-4 max-sm:flex-wrap">
             <p class="text-xl font-bold text-gray-800 dark:text-white">
@@ -42,11 +42,11 @@
             <x-admin::shimmer.marketing.promotions.catalog-rules />
         </v-catalog-rule-create-form>
 
-        {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.create_form_controls.after') !!}
+        {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.create_form_controls.after') !!}
 
     </x-admin::form>
 
-    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.after') !!}
+    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.after') !!}
 
     @pushOnce('scripts')
         <!-- v catalog rule create form template -->
@@ -57,7 +57,7 @@
             <div class="mt-3.5 flex gap-2.5 max-xl:flex-wrap">
                 <!-- Left sub-components -->
                 <div class="flex flex-1 flex-col gap-2 max-xl:flex-auto">
-                    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.card.general.before') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.card.general.before') !!}
 
                     <!-- General Form -->
                     <div class="box-shadow rounded bg-white p-4 dark:bg-gray-900">
@@ -104,9 +104,9 @@
                         </x-admin::form.control-group>
                     </div>
 
-                    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.card.general.after') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.card.general.after') !!}
 
-                    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.card.conditions.before') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.card.conditions.before') !!}
 
                     <!-- Conditions -->
                     <div class="box-shadow rounded bg-white p-4 dark:bg-gray-900">
@@ -157,9 +157,9 @@
 
                     </div>
 
-                    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.card.conditions.after') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.card.conditions.after') !!}
 
-                    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.card.actions.before') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.card.actions.before') !!}
 
                     <!-- Actions -->
                     <div class="box-shadow rounded bg-white p-4 dark:bg-gray-900">
@@ -255,13 +255,13 @@
                         </div>
                     </div>
 
-                    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.card.actions.after') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.card.actions.after') !!}
 
                 </div>
 
                 <!-- Right sub-components -->
                 <div class="flex w-[360px] max-w-full flex-col gap-2 max-sm:w-full">
-                    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.card.accordion.settings.before') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.card.accordion.settings.before') !!}
 
                     <!-- Settings -->
                     <x-admin::accordion>
@@ -372,9 +372,9 @@
                         </x-slot>
                     </x-admin::accordion>
 
-                    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.card.accordion.settings.after') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.card.accordion.settings.after') !!}
 
-                    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.card.accordion.marketing_time.before') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.card.accordion.marketing_time.before') !!}
 
                     <!-- Marketing Time-->
                     <x-admin::accordion>
@@ -425,7 +425,7 @@
                         </x-slot>
                     </x-admin::accordion>
 
-                    {!! view_render_event('alashab.admin.marketing.promotions.catalog_rules.create.card.accordion.marketing_time.after') !!}
+                    {!! view_render_event('laravel-store.admin.marketing.promotions.catalog_rules.create.card.accordion.marketing_time.after') !!}
 
                 </div>
             </div>

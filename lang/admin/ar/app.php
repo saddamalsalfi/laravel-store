@@ -6,7 +6,7 @@ return [
             'email' => 'عنوان البريد الإلكتروني',
             'forget-password-link' => 'نسيت كلمة المرور؟',
             'password' => 'كلمة المرور',
-            'powered-by-description' => 'مدعوم من :alashab، مشروع مفتوح المصدر من :webkul.',
+            'powered-by-description' => 'مدعوم من :brand، مشروع مفتوح المصدر من :webkul.',
             'submit-btn' => 'تسجيل الدخول',
             'title' => 'تسجيل الدخول',
         ],
@@ -16,7 +16,7 @@ return [
                 'email' => 'البريد الإلكتروني المسجل',
                 'email-not-exist' => 'البريد الإلكتروني غير موجود',
                 'page-title' => 'نسيت كلمة المرور',
-                'powered-by-description' => 'مدعوم من :alashab، مشروع مفتوح المصدر من :webkul.',
+                'powered-by-description' => 'مدعوم من :brand، مشروع مفتوح المصدر من :webkul.',
                 'reset-link-sent' => 'تم إرسال رابط إعادة تعيين كلمة المرور',
                 'sign-in-link' => 'العودة إلى تسجيل الدخول؟',
                 'submit-btn' => 'إعادة تعيين',
@@ -29,7 +29,7 @@ return [
             'confirm-password' => 'تأكيد كلمة المرور',
             'email' => 'البريد الإلكتروني المسجل',
             'password' => 'كلمة المرور',
-            'powered-by-description' => 'مدعوم من :alashab، مشروع مفتوح المصدر من :webkul.',
+            'powered-by-description' => 'مدعوم من :brand، مشروع مفتوح المصدر من :webkul.',
             'submit-btn' => 'إعادة تعيين كلمة المرور',
             'title' => 'إعادة تعيين كلمة المرور',
         ],
@@ -4727,7 +4727,7 @@ return [
             ],
 
             'powered-by' => [
-                'description' => 'مدعوم من :alashab، مشروع مفتوح المصدر من :webkul.',
+                'description' => 'مدعوم من :brand، مشروع مفتوح المصدر من :webkul.',
             ],
         ],
 
@@ -5037,7 +5037,7 @@ return [
     ],
 
     'footer' => [
-        'copy-right' => 'مشغّل بواسطة <a href="/" target="_blank">Alashab Shop</a>',
+        'copy-right' => 'مشغّل بواسطة <a href="/" target="_blank">Laravel Store</a>',
     ],
 
     'emails' => [

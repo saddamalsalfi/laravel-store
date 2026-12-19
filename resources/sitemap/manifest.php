@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'name' => 'AlashabShop Sitemap',
+    'name' => 'LaravelStore Sitemap',
     'version' => core()->version(),
 ];

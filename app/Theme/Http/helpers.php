@@ -15,25 +15,13 @@ if (! function_exists('themes')) {
     }
 }
 
-if (! function_exists('bagisto_asset')) {
+if (! function_exists('store_asset')) {
     /**
-     * Bagisto asset.
+     * Store asset.
      *
      * @return string
      */
-    function bagisto_asset(string $path, ?string $namespace = null)
-    {
-        return themes()->url($path, $namespace);
-    }
-}
-
-if (! function_exists('alashab_asset')) {
-    /**
-     * Alashab asset.
-     *
-     * @return string
-     */
-    function alashab_asset(string $path, ?string $namespace = null)
+    function store_asset(string $path, ?string $namespace = null)
     {
         return themes()->url($path, $namespace);
     }
@@ -53,13 +41,13 @@ if (! function_exists('view_render_event')) {
     }
 }
 
-if (! function_exists('alashab_view_event')) {
+if (! function_exists('store_view_event')) {
     /**
-     * Alashab view render event.
+     * Store view render event.
      *
      * @return mixed
      */
-    function alashab_view_event(string $eventName, mixed $params = null)
+    function store_view_event(string $eventName, mixed $params = null)
     {
         return app(ViewRenderEventManager::class)
             ->handleRenderEvent($eventName, $params)

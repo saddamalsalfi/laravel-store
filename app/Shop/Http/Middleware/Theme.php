@@ -16,7 +16,11 @@ class Theme
     {
         $themes = themes();
 
-        $channel = core()->getCurrentChannel();
+        try {
+            $channel = core()->getCurrentChannel();
+        } catch (\Throwable) {
+            $channel = null;
+        }
 
         if (
             $channel

@@ -22,6 +22,10 @@ class Currency
      */
     public function handle($request, Closure $next)
     {
+        if ($request->is('up')) {
+            return $next($request);
+        }
+
         $currencies = core()->getCurrentChannel()->currencies->pluck('code')->toArray();
         $currencyCode = core()->getRequestedLocaleCode('currency', false);
 

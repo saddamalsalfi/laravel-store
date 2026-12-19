@@ -15,6 +15,10 @@ class Visitor extends BaseVisitor
      */
     public function visit(?Model $model = null)
     {
+        if ($this->request->is('up')) {
+            return;
+        }
+
         if (! core()->getConfigData('general.general.visitor_options.enabled')) {
             return;
         }

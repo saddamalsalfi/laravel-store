@@ -23,6 +23,10 @@ class Locale
      */
     public function handle($request, Closure $next)
     {
+        if ($request->is('up')) {
+            return $next($request);
+        }
+
         $channel = core()->getCurrentChannel();
 
         $locales = $channel->locales->pluck('code')->toArray();

@@ -11,12 +11,18 @@ use App\Shop\Http\Controllers\SearchController;
 use App\Shop\Http\Controllers\SitemapController as ShopSitemapController;
 use App\Shop\Http\Controllers\SubscriptionController;
 
-$allLocaleCodes = \Illuminate\Support\Facades\DB::table('locales')
-    ->pluck('code')
-    ->filter()
-    ->unique()
-    ->values()
-    ->all();
+try {
+    $allLocaleCodes = \Illuminate\Support\Facades\Schema::hasTable('locales')
+        ? \Illuminate\Support\Facades\DB::table('locales')
+            ->pluck('code')
+            ->filter()
+            ->unique()
+            ->values()
+            ->all()
+        : [];
+} catch (\Throwable) {
+    $allLocaleCodes = [];
+}
 
 $localeAlternation = implode('|', array_map(
     static fn ($code) => preg_quote((string) $code, '/'),
